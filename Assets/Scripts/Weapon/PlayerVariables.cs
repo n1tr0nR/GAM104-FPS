@@ -1,5 +1,7 @@
 ﻿using System;
+using Player;
 using UnityEngine;
+using UnityEngine.UI;
 using Weapon.Bullet;
 
 namespace Weapon
@@ -16,9 +18,18 @@ namespace Weapon
         public GameObject bulletFlarePrefab;
 
         public Transform cam;
+        public Transform camCore;
+
+        public Motor motor;
         
         public Screenshake screenshake;
         public AnimationCurve gunShootAnimationCurve;
+
+        [Header("Gun Reload Animation Curves")]
+        public AnimationCurve gunRotationOffsetZ;
+        public AnimationCurve gunPositionOffsetX;
+        public AnimationCurve gunPositionOffsetY;
+        public Slider debugSlider;
         
         private void Awake()
         {
