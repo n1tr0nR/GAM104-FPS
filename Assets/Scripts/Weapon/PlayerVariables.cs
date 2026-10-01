@@ -1,4 +1,5 @@
 ﻿using System;
+using Data;
 using Player;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,6 +13,8 @@ namespace Weapon
 
         public Sprite weaponNormal;
         public Sprite weaponShoot;
+        public Sprite weaponCocked;
+        public Sprite fists;
         public Transform leftHandBulletSpawn;
         public Transform rightHandBulletSpawn;
         public Material bulletMat;
@@ -19,11 +22,25 @@ namespace Weapon
 
         public Transform cam;
         public Transform camCore;
+        public Transform oritentation;
+
+        public Sprite[] ammoCounters;
+        public Sprite[] flippedAmmoCounters;
+        public Sprite cockedAmmo;
+        public Sprite shootAmmo;
+        public Image leftCounter;
+        public Image rightCounter;
 
         public Motor motor;
         
         public Screenshake screenshake;
         public AnimationCurve gunShootAnimationCurve;
+        public AnimationCurve fistPunchAnimationCurve;
+
+        public AudioChunk fireChunk;
+        public AudioChunk reloadChunk;
+        public AudioChunk swingChunk;
+        public AudioChunk hitChunk;
 
         [Header("Gun Reload Animation Curves")]
         public AnimationCurve gunRotationOffsetZ;

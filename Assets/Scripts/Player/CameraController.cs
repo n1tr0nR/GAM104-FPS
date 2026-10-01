@@ -25,6 +25,7 @@ namespace Player
             Cursor.visible = false;
             
             PlayerVariables.instance.camCore.localRotation = Quaternion.Euler(pitch, yaw, 0);
+            PlayerVariables.instance.oritentation.localRotation = Quaternion.Euler(0, yaw, 0);
         }
     }
 }

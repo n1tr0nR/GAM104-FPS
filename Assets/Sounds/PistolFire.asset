@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83752db63b124fca9cf55add0c4b4292, type: 3}
+  m_Name: PistolFire
+  m_EditorClassIdentifier: Assembly-CSharp::Data.AudioChunk
+  defaultPitch: 1
+  pitchVariance: 0.1
+  clips:
+  - {fileID: 8300000, guid: 65212c72dc1475047919453d2ce0f942, type: 3}
+  - {fileID: 8300000, guid: ba9f02bbc12ecd045828a619e0b9d091, type: 3}
+  - {fileID: 8300000, guid: 774cf4dc3ceb6d140a7a470f1f0f5278, type: 3}
+  - {fileID: 8300000, guid: 006957bc04e28c3439395bfefa924cf1, type: 3}
+  - {fileID: 8300000, guid: 47d70534671811f48b83f17209f099c7, type: 3}

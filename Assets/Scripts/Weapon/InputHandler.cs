@@ -12,6 +12,9 @@ namespace Weapon
         public Image rightWeaponImage;
         public Image leftWeaponImage;
 
+        private bool equippedLeft = true;
+        private bool equippedRight = true;
+
         private Weapon leftWeapon;
         private Weapon rightWeapon;
 
@@ -23,18 +26,36 @@ namespace Weapon
 
         public void LMB(InputAction.CallbackContext ctx)
         {
-            if (ctx.performed) leftWeapon.Shoot();
+            if (ctx.performed) leftWeapon.Attack(equippedLeft);
         }
         
         public void RMB(InputAction.CallbackContext ctx)
         {
-            if (ctx.performed) rightWeapon.Shoot();
+            if (ctx.performed) rightWeapon.Attack(equippedRight);
+        }
+
+        public void LeftEquip(InputAction.CallbackContext ctx)
+        {
+            if (ctx.performed && leftWeapon.CanPocket())
+            {
+                equippedLeft = !equippedLeft;
+                leftWeapon.Bump();
+            }
+        }
+        
+        public void RightEquip(InputAction.CallbackContext ctx)
+        {
+            if (ctx.performed && rightWeapon.CanPocket())
+            {
+                equippedRight = !equippedRight;
+                rightWeapon.Bump();
+            }
         }
 
         private void Update()
         {
-            this.leftWeapon.Update();
-            this.rightWeapon.Update();
+            this.leftWeapon.Update(equippedLeft);
+            this.rightWeapon.Update(equippedRight);
         }
     }
 }

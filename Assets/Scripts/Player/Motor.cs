@@ -32,7 +32,7 @@ namespace Player
         {
             //Movement Forward/Back and Left/Right
             var cam = PlayerVariables.instance.camCore;
-            var forward = cam.rotation * Vector3.forward;
+            var forward = PlayerVariables.instance.oritentation.rotation * Vector3.forward;
             var right = cam.rotation * Vector3.right;
 
             var dir = right * movementInput.x + forward * movementInput.y;

@@ -31,49 +31,136 @@ namespace Weapon
         
         private float useTime;
 
-        public void Shoot()
+        public void Attack(bool equipped)
         {
-            if (reloading) return;
-            if (bullets <= 0)
+            if (Using()) return;
+            if (equipped)
             {
-                StartReload();
-                return;
-            }
+                if (reloading) return;
+                if (bullets <= 0)
+                {
+                    StartReload();
+                    return;
+                }
             
             
-            useTime = MAX_USE_TIME;
-            PlayerVariables.instance.screenshake.Shake(0.025F);
-            bullets--;
+                useTime = MAX_USE_TIME;
+                PlayerVariables.instance.screenshake.Shake(0.025F);
+                bullets--;
+                PlayerVariables.instance.fireChunk.PlayParented(PlayerVariables.instance.cam);
             
-            var raycast = Physics.Raycast(PlayerVariables.instance.cam.transform.position, PlayerVariables.instance.cam.transform.forward, out var hit, 100);
-            if (raycast)
-            {
-                PlayerVariables.instance.SpawnBullet(leftHand ? PlayerVariables.instance.leftHandBulletSpawn.position : PlayerVariables.instance.rightHandBulletSpawn.position, hit.point);
+                var raycast = Physics.Raycast(PlayerVariables.instance.cam.transform.position, PlayerVariables.instance.cam.transform.forward, out var hit, 100);
+                if (raycast)
+                {
+                    PlayerVariables.instance.SpawnBullet(leftHand ? PlayerVariables.instance.leftHandBulletSpawn.position : PlayerVariables.instance.rightHandBulletSpawn.position, hit.point);
+                }
+                else
+                {
+                    PlayerVariables.instance.SpawnBullet(leftHand ? PlayerVariables.instance.leftHandBulletSpawn.position : PlayerVariables.instance.rightHandBulletSpawn.position, PlayerVariables.instance.cam.transform.forward * 100);
+                }
+                Debug.Log("Bullets left = " + bullets);
             }
             else
             {
-                PlayerVariables.instance.SpawnBullet(leftHand ? PlayerVariables.instance.leftHandBulletSpawn.position : PlayerVariables.instance.rightHandBulletSpawn.position, PlayerVariables.instance.cam.transform.forward * 100);
+                useTime = MAX_USE_TIME;
+                PlayerVariables.instance.swingChunk.PlayParented(PlayerVariables.instance.cam);
+                
+                var raycast = Physics.Raycast(PlayerVariables.instance.cam.transform.position, PlayerVariables.instance.cam.transform.forward, out var hit, 3);
+                if (raycast)
+                {
+                    PlayerVariables.instance.hitChunk.PlayParented(PlayerVariables.instance.cam);
+                    PlayerVariables.instance.screenshake.Shake(0.05F);
+                }
             }
-            Debug.Log("Bullets left = " + bullets);
         }
 
         private void StartReload()
         {
             reloading = true;
+            PlayerVariables.instance.reloadChunk.PlayParented(PlayerVariables.instance.cam);
         }
 
-        public void Update()
+        public void Update(bool equipped)
+        {
+            if (equipped) UpdateGun(); else UpdateHands();
+            
+            if (leftHand)
+            {
+                var img = PlayerVariables.instance.leftCounter;
+                img.enabled = equipped;
+                if (reloading)
+                {
+                    img.sprite = reload is >= 0.85F and <= 0.9F
+                        ? PlayerVariables.instance.cockedAmmo
+                        : PlayerVariables.instance.ammoCounters[bullets];
+                }
+                else
+                {
+                    img.sprite = UseLerp() >= 0.35F
+                        ? PlayerVariables.instance.shootAmmo
+                        : PlayerVariables.instance.ammoCounters[bullets];
+                }
+                
+            } else
+            {
+                var img = PlayerVariables.instance.rightCounter;
+                img.enabled = equipped;
+                if (reloading)
+                {
+                    img.sprite = reload is >= 0.85F and <= 0.9F
+                        ? PlayerVariables.instance.cockedAmmo
+                        : PlayerVariables.instance.flippedAmmoCounters[bullets];
+                }
+                else
+                {
+                    img.sprite = UseLerp() >= 0.35F
+                        ? PlayerVariables.instance.shootAmmo
+                        : PlayerVariables.instance.flippedAmmoCounters[bullets];
+                }
+            }
+        }
+
+        public void Bump()
+        {
+            rectTransform.localPosition -= new Vector3(0, 200, 0);
+        }
+
+        private void UpdateHands()
         {
             useTime = Mathf.Lerp(useTime, 0, 8 * Time.deltaTime);
-
+            
+            image.sprite = PlayerVariables.instance.fists;
+            
+            var baseVel = PlayerVariables.instance.motor.MovementVelocity;
+            var vec2Vel = new Vector2(baseVel.x, baseVel.z);
             if (!PlayerVariables.instance.motor.controller.isGrounded)
             {
-                airTime = Mathf.Lerp(airTime, 1, 1 * Time.deltaTime);
+                vec2Vel = Vector2.zero;
             }
-            else
+            movementOffset = Mathf.Lerp(movementOffset, Mathf.Clamp(Mathf.Abs(vec2Vel.magnitude), 0, 1), 4 * Time.deltaTime);
+
+            var left = 0.0F;
+            if (movementOffset >= 0.1F)
             {
-                airTime = Mathf.Lerp(airTime, 0, 6 * Time.deltaTime);
+                left = PlayerVariables.instance.motor.Input.x;
             }
+
+            var curved = PlayerVariables.instance.fistPunchAnimationCurve.Evaluate(1.0F - UseLerp());
+            var offset = this.leftHand ? new Vector3(200, 150, 0) : new Vector3(-200, 150, 0);
+            offset *= curved;
+
+            lrLerp = Mathf.Lerp(lrLerp, left, 5 * Time.deltaTime);
+            var target = startPosition + GetPosition() + offset + GetMovementPosition(movementOffset, lrLerp) + new Vector3(0, airTime * 100, 0);
+            rectTransform.localPosition = Vector3.Lerp(rectTransform.localPosition, target, 10 * Time.deltaTime);
+            rectTransform.localRotation = Quaternion.Euler(0, 0, leftHand ? 30 * curved : -30 * curved);
+            rectTransform.localScale = new Vector3(leftHand ? 1 : -1, 1, 1) - (new Vector3(leftHand ? curved : -curved, curved, 1) * 0.5F);
+        }
+
+        private void UpdateGun()
+        {
+            useTime = Mathf.Lerp(useTime, 0, 6 * Time.deltaTime);
+
+            airTime = !PlayerVariables.instance.motor.controller.isGrounded ? Mathf.Lerp(airTime, 1, 1 * Time.deltaTime) : Mathf.Lerp(airTime, 0, 6 * Time.deltaTime);
 
             if (reloading)
             {
@@ -99,7 +186,7 @@ namespace Weapon
             if (reloading)
             {
                 image.sprite = reload is >= 0.85F and <= 0.9F
-                    ? PlayerVariables.instance.weaponShoot
+                    ? PlayerVariables.instance.weaponCocked
                     : PlayerVariables.instance.weaponNormal;
             }
             else
@@ -111,8 +198,8 @@ namespace Weapon
             
             var curvedLerp = PlayerVariables.instance.gunShootAnimationCurve.Evaluate(1.0F - UseLerp());
             
-            var offset = new Vector3(-100, 50, 0) * curvedLerp;
-            if (!leftHand) offset = new Vector3(100, 50, 0) * curvedLerp;
+            var offset = new Vector3(-50, 50, 0) * curvedLerp;
+            if (!leftHand) offset = new Vector3(50, 50, 0) * curvedLerp;
 
             var baseVel = PlayerVariables.instance.motor.MovementVelocity;
             var vec2Vel = new Vector2(baseVel.x, baseVel.z);
@@ -146,9 +233,10 @@ namespace Weapon
             }
 
             lrLerp = Mathf.Lerp(lrLerp, left, 5 * Time.deltaTime);
-            rectTransform.localPosition = startPosition + offset + position + GetPosition() + GetMovementPosition(movementOffset, lrLerp) + new Vector3(0, airTime * 100, 0);
-
-            rectTransform.localRotation = !leftHand ? Quaternion.Euler(0, 0, -45 * curvedLerp - rotation) : Quaternion.Euler(0, 0, 45 * curvedLerp + rotation);
+            var target = startPosition + offset + position + GetPosition() + GetMovementPosition(movementOffset, lrLerp) + new Vector3(0, airTime * 100, 0);
+            rectTransform.localPosition = Vector3.Lerp(rectTransform.localPosition, target, 10 * Time.deltaTime);
+            rectTransform.localRotation = !leftHand ? Quaternion.Euler(0, 0, -15 * curvedLerp - rotation) : Quaternion.Euler(0, 0, 15 * curvedLerp + rotation);
+            rectTransform.localScale = new Vector3(leftHand ? 1 : -1, 1, 1);
         }
 
         private Vector3 GetPosition()
@@ -167,12 +255,17 @@ namespace Weapon
 
         public bool Using()
         {
-            return useTime > 0;
+            return useTime > 0.1;
         }
 
         public float UseLerp()
         {
             return useTime / MAX_USE_TIME;
+        }
+
+        public bool CanPocket()
+        {
+            return !Using() && !reloading;
         }
     }
 }
