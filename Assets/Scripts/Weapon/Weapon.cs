@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using Weapon.Interaction;
 
 namespace Weapon
 {
@@ -53,12 +54,16 @@ namespace Weapon
                 if (raycast)
                 {
                     PlayerVariables.instance.SpawnBullet(leftHand ? PlayerVariables.instance.leftHandBulletSpawn.position : PlayerVariables.instance.rightHandBulletSpawn.position, hit.point);
+                    PlayerVariables.instance.SpawnImpact(hit.point, hit.normal + new Vector3(-90, 0, 0));
+                    if (hit.collider.TryGetComponent<Shootable>(out var comp))
+                    {
+                        comp.OnShot(this, PlayerVariables.instance.transform);
+                    }
                 }
                 else
                 {
                     PlayerVariables.instance.SpawnBullet(leftHand ? PlayerVariables.instance.leftHandBulletSpawn.position : PlayerVariables.instance.rightHandBulletSpawn.position, PlayerVariables.instance.cam.transform.forward * 100);
                 }
-                Debug.Log("Bullets left = " + bullets);
             }
             else
             {
@@ -70,6 +75,11 @@ namespace Weapon
                 {
                     PlayerVariables.instance.hitChunk.PlayParented(PlayerVariables.instance.cam);
                     PlayerVariables.instance.screenshake.Shake(0.05F);
+                    PlayerVariables.instance.SpawnImpact(hit.point, hit.normal + new Vector3(-90, 0, 0));
+                    if (hit.collider.TryGetComponent<Punchable>(out var comp))
+                    {
+                        comp.OnPunched(this, PlayerVariables.instance.transform);
+                    }
                 }
             }
         }

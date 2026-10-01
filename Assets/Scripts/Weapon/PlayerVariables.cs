@@ -19,6 +19,7 @@ namespace Weapon
         public Transform rightHandBulletSpawn;
         public Material bulletMat;
         public GameObject bulletFlarePrefab;
+        public GameObject impactPrefab;
 
         public Transform cam;
         public Transform camCore;
@@ -71,6 +72,12 @@ namespace Weapon
             
             var flare = Instantiate(bulletFlarePrefab, start, Quaternion.identity);
             Destroy(flare, 1.0F);
+        }
+
+        public void SpawnImpact(Vector3 position, Vector3 normal)
+        {
+            var go = Instantiate(impactPrefab, position, Quaternion.Euler(normal));
+            Destroy(go, 1);
         }
     }
 }
