@@ -15,11 +15,13 @@ namespace Weapon
         public Sprite weaponShoot;
         public Sprite weaponCocked;
         public Sprite fists;
+        public Sprite powerCell;
         public Transform leftHandBulletSpawn;
         public Transform rightHandBulletSpawn;
         public Material bulletMat;
         public GameObject bulletFlarePrefab;
         public GameObject impactPrefab;
+        public GameObject powerCellPrefab;
 
         public Transform cam;
         public Transform camCore;

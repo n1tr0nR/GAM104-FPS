@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 namespace Weapon
 {
@@ -38,6 +39,13 @@ namespace Weapon
         {
             if (ctx.performed && leftWeapon.CanPocket())
             {
+                if (leftWeapon.powerCell)
+                {
+                    //Drop power cell when trying to swap hands.
+                    Instantiate(PlayerVariables.instance.powerCellPrefab, transform.position + (PlayerVariables.instance.camCore.forward * 3) + new Vector3(0, 2, 0), Quaternion.Euler(Random.Range(0, 360), Random.Range(0, 360), Random.Range(0, 360)));
+                    leftWeapon.SetPowerCell(false);
+                    return;
+                }
                 equippedLeft = !equippedLeft;
                 leftWeapon.Bump();
             }
@@ -47,6 +55,13 @@ namespace Weapon
         {
             if (ctx.performed && rightWeapon.CanPocket())
             {
+                if (rightWeapon.powerCell)
+                {
+                    //Drop power cell when trying to swap hands.
+                    Instantiate(PlayerVariables.instance.powerCellPrefab, transform.position + (PlayerVariables.instance.camCore.forward * 3) + new Vector3(0, 2, 0), Quaternion.Euler(Random.Range(0, 360), Random.Range(0, 360), Random.Range(0, 360)));
+                    rightWeapon.SetPowerCell(false);
+                    return;
+                }
                 equippedRight = !equippedRight;
                 rightWeapon.Bump();
             }

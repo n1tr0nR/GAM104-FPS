@@ -21,6 +21,7 @@ namespace Weapon
         private float lrLerp;
 
         private float airTime;
+        public bool powerCell;
 
         public Weapon(RectTransform rectTransform, Image image, bool leftHand)
         {
@@ -34,6 +35,7 @@ namespace Weapon
 
         public void Attack(bool equipped)
         {
+            if (powerCell) return;
             if (Using()) return;
             if (equipped)
             {
@@ -84,6 +86,12 @@ namespace Weapon
             }
         }
 
+        public void SetPowerCell(bool value)
+        {
+            powerCell = value;
+            Bump();
+        }
+
         private void StartReload()
         {
             reloading = true;
@@ -93,6 +101,9 @@ namespace Weapon
         public void Update(bool equipped)
         {
             if (equipped) UpdateGun(); else UpdateHands();
+            
+            
+            if (powerCell) image.sprite = PlayerVariables.instance.powerCell;
             
             if (leftHand)
             {
@@ -110,7 +121,6 @@ namespace Weapon
                         ? PlayerVariables.instance.shootAmmo
                         : PlayerVariables.instance.ammoCounters[bullets];
                 }
-                
             } else
             {
                 var img = PlayerVariables.instance.rightCounter;
