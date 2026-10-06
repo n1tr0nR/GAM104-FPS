@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using Weapon;
 using Weapon.Interaction;
 
 namespace Objects
@@ -36,13 +37,13 @@ namespace Objects
         private void Update()
         {
             renderedObject.material.color = on ? Color.green : Color.red;
-            if (on)
+            
+            var targetPosition = on ? setPos + new Vector3(0, 4, 0) : setPos;
+            door.position = Vector3.Lerp(door.position, targetPosition, Time.deltaTime * 0.5F);
+            var distance = Vector3.Distance(door.position, targetPosition);
+            if (distance >= 0.1F)
             {
-                door.position = Vector3.Lerp(door.position, setPos + new Vector3(0, 4, 0), Time.deltaTime * 5); //Open higher
-            }
-            else
-            {
-                door.position = Vector3.Lerp(door.position, setPos, Time.deltaTime * 5); //Return to the default position
+                PlayerVariables.instance.screenshake.Shake(0.0001F * distance); //Shake the screen when the door is opening
             }
         }
     }

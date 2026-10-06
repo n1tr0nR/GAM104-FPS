@@ -23,7 +23,6 @@ namespace Objects
 
         public void OnInteracted(Weapon.Weapon weapon)
         {
-            weapon.SetPowerCell(false);
             switch (top)
             {
                 case true when !holder.equippedTop:

@@ -3180,6 +3180,9 @@ MonoBehaviour:
   equippedBottom: 0
   top: {fileID: 3850977}
   bottom: {fileID: 1007933464}
+  text: {fileID: 1151368085}
+  noPower: No power lmao
+  withPower: yay power
 --- !u!64 &594217899
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3520,6 +3523,63 @@ Transform:
   - {fileID: 1151368084}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &626526804
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2322674681196675083, guid: ddcfb7f021807114797260f24fedc66f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.9092951
+      objectReference: {fileID: 0}
+    - target: {fileID: 2322674681196675083, guid: ddcfb7f021807114797260f24fedc66f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.15174735
+      objectReference: {fileID: 0}
+    - target: {fileID: 2322674681196675083, guid: ddcfb7f021807114797260f24fedc66f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -8.188
+      objectReference: {fileID: 0}
+    - target: {fileID: 2322674681196675083, guid: ddcfb7f021807114797260f24fedc66f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2322674681196675083, guid: ddcfb7f021807114797260f24fedc66f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2322674681196675083, guid: ddcfb7f021807114797260f24fedc66f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2322674681196675083, guid: ddcfb7f021807114797260f24fedc66f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2322674681196675083, guid: ddcfb7f021807114797260f24fedc66f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2322674681196675083, guid: ddcfb7f021807114797260f24fedc66f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2322674681196675083, guid: ddcfb7f021807114797260f24fedc66f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4263512082291317654, guid: ddcfb7f021807114797260f24fedc66f, type: 3}
+      propertyPath: m_Name
+      value: PowerCell (2)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ddcfb7f021807114797260f24fedc66f, type: 3}
 --- !u!1 &680689891
 GameObject:
   m_ObjectHideFlags: 0
@@ -5445,6 +5505,7 @@ SceneRoots:
   - {fileID: 325519593}
   - {fileID: 1455418620}
   - {fileID: 1124085087}
+  - {fileID: 626526804}
   - {fileID: 594217904}
   - {fileID: 75086887}
   - {fileID: 338653188}
