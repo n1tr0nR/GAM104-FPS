@@ -1,3 +1,4 @@
+using Objects;
 using UnityEngine;
 using UnityEngine.UI;
 using Weapon.Interaction;
@@ -22,6 +23,7 @@ namespace Weapon
 
         private float airTime;
         public bool powerCell;
+        private bool equipped;
 
         public Weapon(RectTransform rectTransform, Image image, bool leftHand)
         {
@@ -35,7 +37,18 @@ namespace Weapon
 
         public void Attack(bool equipped)
         {
-            if (powerCell) return;
+            if (powerCell)
+            {
+                var raycast = Physics.Raycast(PlayerVariables.instance.cam.transform.position, PlayerVariables.instance.cam.transform.forward, out var hit, 3);
+                if (raycast)
+                {
+                    if (hit.collider.TryGetComponent<PowerCellSlot>(out var comp))
+                    {
+                        comp.OnInteracted(this);
+                    }
+                }
+                return;
+            }
             if (Using()) return;
             if (equipped)
             {
@@ -60,6 +73,12 @@ namespace Weapon
                     if (hit.collider.TryGetComponent<Shootable>(out var comp))
                     {
                         comp.OnShot(this, PlayerVariables.instance.transform);
+                    }
+
+                    if (hit.collider.TryGetComponent<Rigidbody>(out var rb))
+                    {
+                        var force = PlayerVariables.instance.camCore.forward * 2;
+                        rb.AddForce(force, ForceMode.Impulse);
                     }
                 }
                 else
@@ -100,6 +119,7 @@ namespace Weapon
 
         public void Update(bool equipped)
         {
+            this.equipped = equipped;
             if (equipped) UpdateGun(); else UpdateHands();
             
             
@@ -286,6 +306,11 @@ namespace Weapon
         public bool CanPocket()
         {
             return !Using() && !reloading;
+        }
+
+        public bool Equipped()
+        {
+            return equipped;
         }
     }
 }

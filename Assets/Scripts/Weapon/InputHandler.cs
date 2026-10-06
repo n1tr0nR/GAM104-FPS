@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Weapon.Interaction;
 using Random = UnityEngine.Random;
 
 namespace Weapon
@@ -12,6 +13,8 @@ namespace Weapon
         public RectTransform rightWeaponTransform;
         public Image rightWeaponImage;
         public Image leftWeaponImage;
+        public Image leftVisual;
+        public Image rightVisual;
 
         private bool equippedLeft = true;
         private bool equippedRight = true;
@@ -42,7 +45,13 @@ namespace Weapon
                 if (leftWeapon.powerCell)
                 {
                     //Drop power cell when trying to swap hands.
-                    Instantiate(PlayerVariables.instance.powerCellPrefab, transform.position + (PlayerVariables.instance.camCore.forward * 3) + new Vector3(0, 2, 0), Quaternion.Euler(Random.Range(0, 360), Random.Range(0, 360), Random.Range(0, 360)));
+                    var obj = Instantiate(PlayerVariables.instance.powerCellPrefab, transform.position + (PlayerVariables.instance.camCore.forward * 1) + new Vector3(0, 2, 0), Quaternion.Euler(Random.Range(0, 360), Random.Range(0, 360), Random.Range(0, 360)));
+                    obj.transform.localScale = new Vector3(0.05F, 0.05F, 0.05F);
+                    if (obj.TryGetComponent<Rigidbody>(out var rb))
+                    {
+                        var force = PlayerVariables.instance.camCore.forward * 4;
+                        rb.AddForce(force, ForceMode.VelocityChange);
+                    }
                     leftWeapon.SetPowerCell(false);
                     return;
                 }
@@ -58,7 +67,13 @@ namespace Weapon
                 if (rightWeapon.powerCell)
                 {
                     //Drop power cell when trying to swap hands.
-                    Instantiate(PlayerVariables.instance.powerCellPrefab, transform.position + (PlayerVariables.instance.camCore.forward * 3) + new Vector3(0, 2, 0), Quaternion.Euler(Random.Range(0, 360), Random.Range(0, 360), Random.Range(0, 360)));
+                    var obj = Instantiate(PlayerVariables.instance.powerCellPrefab, transform.position + (PlayerVariables.instance.camCore.forward * 1) + new Vector3(0, 2, 0), Quaternion.Euler(Random.Range(0, 360), Random.Range(0, 360), Random.Range(0, 360)));
+                    obj.transform.localScale = new Vector3(0.05F, 0.05F, 0.05F);
+                    if (obj.TryGetComponent<Rigidbody>(out var rb))
+                    {
+                        var force = PlayerVariables.instance.camCore.forward * 4;
+                        rb.AddForce(force, ForceMode.VelocityChange);
+                    }
                     rightWeapon.SetPowerCell(false);
                     return;
                 }
@@ -71,6 +86,16 @@ namespace Weapon
         {
             this.leftWeapon.Update(equippedLeft);
             this.rightWeapon.Update(equippedRight);
+            
+            var raycast = Physics.Raycast(PlayerVariables.instance.cam.transform.position, PlayerVariables.instance.cam.transform.forward, out var hit, 3);
+            if (raycast)
+            {
+                if (hit.collider.TryGetComponent<IHaveAHint>(out var hint))
+                {
+                    leftVisual.enabled = hint.ShouldRender(leftWeapon);
+                    rightVisual.enabled = hint.ShouldRender(rightWeapon);
+                }
+            }
         }
     }
 }
