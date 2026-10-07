@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83752db63b124fca9cf55add0c4b4292, type: 3}
   m_Name: ItemHit
   m_EditorClassIdentifier: Assembly-CSharp::Data.AudioChunk
-  defaultPitch: 1
+  defaultPitch: 0.5
   pitchVariance: 0.1
   clips:
   - {fileID: 8300000, guid: 2b67c2e7025490b4fa075de6c28044bb, type: 3}
