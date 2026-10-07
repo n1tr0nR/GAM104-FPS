@@ -1,4 +1,5 @@
 ﻿using System;
+using Data;
 using UnityEngine;
 using Weapon.Interaction;
 
@@ -6,6 +7,8 @@ namespace Objects
 {
     public class PowerCell : MonoBehaviour, Punchable, IHaveAHint
     {
+        public AudioChunk hitSound;
+        
         public void OnPunched(Weapon.Weapon weapon, Transform player)
         {
             weapon.SetPowerCell(true);
@@ -20,6 +23,11 @@ namespace Objects
         public bool ShouldRender(Weapon.Weapon weapon)
         {
             return !weapon.powerCell && !weapon.Equipped();
+        }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            hitSound.Play(transform.position);
         }
     }
 }

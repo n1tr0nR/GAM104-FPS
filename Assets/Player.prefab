@@ -1181,6 +1181,7 @@ MonoBehaviour:
   leftWeaponImage: {fileID: 6938595299848144865}
   leftVisual: {fileID: 1936029095783983729}
   rightVisual: {fileID: 1032920708125335858}
+  throwSound: {fileID: 11400000, guid: 8f2b4382ec72963488f89257934e2a58, type: 2}
 --- !u!114 &6054535514948670175
 MonoBehaviour:
   m_ObjectHideFlags: 0

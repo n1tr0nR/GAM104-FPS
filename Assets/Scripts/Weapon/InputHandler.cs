@@ -1,4 +1,5 @@
 ﻿using System;
+using Data;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -15,6 +16,7 @@ namespace Weapon
         public Image leftWeaponImage;
         public Image leftVisual;
         public Image rightVisual;
+        public AudioChunk throwSound;
 
         private bool equippedLeft = true;
         private bool equippedRight = true;
@@ -52,6 +54,7 @@ namespace Weapon
                         var force = PlayerVariables.instance.camCore.forward * 4;
                         rb.AddForce(force, ForceMode.VelocityChange);
                     }
+                    throwSound.Play(transform.position);
                     leftWeapon.SetPowerCell(false);
                     return;
                 }
@@ -74,6 +77,7 @@ namespace Weapon
                         var force = PlayerVariables.instance.camCore.forward * 4;
                         rb.AddForce(force, ForceMode.VelocityChange);
                     }
+                    throwSound.Play(transform.position);
                     rightWeapon.SetPowerCell(false);
                     return;
                 }
@@ -94,7 +98,16 @@ namespace Weapon
                 {
                     leftVisual.enabled = hint.ShouldRender(leftWeapon);
                     rightVisual.enabled = hint.ShouldRender(rightWeapon);
+                } else
+                {
+                    leftVisual.enabled = false;
+                    rightVisual.enabled = false;
                 }
+            }
+            else
+            {
+                leftVisual.enabled = false;
+                rightVisual.enabled = false;
             }
         }
     }

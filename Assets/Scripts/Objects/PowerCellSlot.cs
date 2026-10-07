@@ -1,4 +1,5 @@
 ﻿using System;
+using Data;
 using UnityEngine;
 using Weapon.Interaction;
 
@@ -9,6 +10,7 @@ namespace Objects
         public bool top;
         public PowerCellHolder holder;
         public Transform target;
+        public AudioChunk insert;
 
         private bool equipped;
 
@@ -30,6 +32,7 @@ namespace Objects
                     weapon.SetPowerCell(false);
                     target.position = setPos + new Vector3(0, 0, 0.5F);
                     target.rotation = Quaternion.Euler(setEuler + new Vector3(45, 0, 0));
+                    insert.Play(transform.position);
                     equipped = true;
                     break;
                 case false when !holder.equippedBottom:
@@ -37,6 +40,7 @@ namespace Objects
                     weapon.SetPowerCell(false);
                     target.position = setPos + new Vector3(0, 0, 0.5F);
                     target.rotation = Quaternion.Euler(setEuler + new Vector3(45, 0, 0));
+                    insert.Play(transform.position);
                     equipped = true;
                     break;
             }

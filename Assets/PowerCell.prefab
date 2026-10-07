@@ -154,3 +154,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67d99ba95cf241ebb9b07cfbf740ef2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Objects.PowerCell
+  hitSound: {fileID: 11400000, guid: 20a5cf9d17f5b7041a952a1cde50b4d5, type: 2}

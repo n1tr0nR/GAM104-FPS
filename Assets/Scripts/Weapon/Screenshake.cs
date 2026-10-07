@@ -1,6 +1,5 @@
 ﻿using System;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 namespace Weapon
 {
@@ -20,15 +19,16 @@ namespace Weapon
         private void Update()
         {
             screenshake = Mathf.Lerp(screenshake, 0, 4 * Time.deltaTime);
-            cameraPivot.localRotation = Quaternion.Euler(originalPos +
-                                                         (new Vector3(Random.Range(-10, 10), Random.Range(-10, 10), Random.Range(-10, 10)) *
-                                                          screenshake));
-            canvasPivot.localRotation = Quaternion.Euler(new Vector3(Random.Range(-10, 10), Random.Range(-10, 10), Random.Range(-10, 10)) * screenshake);
+            var sin = Mathf.Sin((screenshake * 5) * Time.time) * screenshake;
+            var cos = Mathf.Cos((screenshake * 5) * Time.time) * screenshake;
+            
+            cameraPivot.localRotation = Quaternion.Euler(originalPos + new Vector3(sin, cos, 0));
+            canvasPivot.localRotation = Quaternion.Euler(new Vector3(sin, cos, 0));
         }
 
         public void Shake(float f)
-        {
-            screenshake += f;
+        { 
+            screenshake += f * 10;
         }
     }
 }
