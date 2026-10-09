@@ -7,6 +7,7 @@ namespace Enemies.Horror
     {
         public Transform root;
         public Transform target;
+        public Transform handTransform;
 
         public float reach = 4;
         public float minReach = 1;
@@ -113,6 +114,13 @@ namespace Enemies.Horror
                     {
                         bestScore = score;
                         best = hit;
+                        
+                        //Move the hand  to look like a hand and only a hand because i want a hand pleaseeeeee
+                        //https://discussions.unity.com/t/setting-rotation-from-hit-normal/495163/2
+                        var lookAt = Vector3.Cross(-best.normal, transform.right);
+                        lookAt = lookAt.y < 0 ? -lookAt : lookAt;
+                        handTransform.rotation = Quaternion.LookRotation(best.point + lookAt, best.normal);
+                        
                         found = true;
                     }
                 }
@@ -140,7 +148,7 @@ namespace Enemies.Horror
                 dest = root.position;
 
                 moveTime = 0f;
-
+                
                 var distanceToRoot = Vector3.Distance(startPos, dest);
                 moveDur = Mathf.Max(distanceToRoot / speed, 0.05f);
 

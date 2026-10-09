@@ -6,26 +6,29 @@ namespace Player
 {
     public class CameraController : MonoBehaviour
     {
-        private Vector2 mouseDelta;
+        private Vector2 mouseDelta; /// Delta of the mouse, X = left and right, Y = up and down
         private float yaw;
         private float pitch;
 
         public void MouseInput(InputAction.CallbackContext context)
         {
             mouseDelta = context.ReadValue<Vector2>();
-            pitch -= mouseDelta.y * 0.1F;
-            yaw += mouseDelta.x * 0.1F;
-
-            pitch = Mathf.Clamp(pitch, -90, 90);
+            pitch -= mouseDelta.y * 0.1F; //Multiply both by 0.1F in order to stop high sensitivity
+            yaw += mouseDelta.x * 0.1F; //TODO: Add this as a variable in the inspector
+            
+            pitch = Mathf.Clamp(pitch, -90, 90); //Clamp to -90 and 90 in order to stop the camera from going upside down
         }
 
         private void Update()
         {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            Cursor.lockState = CursorLockMode.Locked; //Keep the cursor locked to the center of the screen
+            Cursor.visible = false; //Hide the cursor
             
-            PlayerVariables.instance.camCore.localRotation = Quaternion.Euler(pitch, yaw, 0);
-            PlayerVariables.instance.oritentation.localRotation = Quaternion.Euler(0, yaw, 0);
+            PlayerVariables.instance.camCore.localRotation = Quaternion.Euler(pitch, yaw, 0); //Set the rotation of the camera
+            
+            PlayerVariables.instance.oritentation.localRotation = Quaternion.Euler(0, yaw, 0); //Set the rotation of the orientation object
+                                                                                               //attached to the player in order to allow for
+                                                                                               //the Motor class to move the player correctly
         }
     }
 }

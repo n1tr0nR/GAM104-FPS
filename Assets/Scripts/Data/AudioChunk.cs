@@ -2,6 +2,10 @@
 
 namespace Data
 {
+    /// <summary>
+    /// Scriptable Object used to have a multitude of AudioClips that a random one is chosen from.
+    /// It also allows for control over the pitch when its played.
+    /// </summary>
     [CreateAssetMenu(fileName = "AudioChunk", menuName = "Data/AudioChunk", order = 0)]
     public class AudioChunk : ScriptableObject
     {
@@ -21,6 +25,13 @@ namespace Data
             PlayParented(clip, parent);
         }
         
+        
+        /// <summary>
+        /// Copied from <see cref="AudioSource.PlayClipAtPoint(AudioClip, Vector3)"/>, in order to
+        /// allow for correct clip selection and pitch modulation
+        /// </summary>
+        /// <param name="clip"></param>
+        /// <param name="position"></param>
         private void Play(AudioClip clip, Vector3 position)
         {
             var gameObject = new GameObject("AudioChunk " + name)
@@ -40,6 +51,14 @@ namespace Data
             Destroy(gameObject, clip.length * (Time.timeScale < 0.009999999776482582 ? 0.01f : Time.timeScale));
         }
         
+        /// <summary>
+        /// Copied from <see cref="AudioSource.PlayClipAtPoint(AudioClip, Vector3)"/>, in order to
+        /// allow for correct clip selection and pitch modulation
+        ///
+        /// Attached it to the transform for if it is a moving source
+        /// </summary>
+        /// <param name="clip"></param>
+        /// <param name="position"></param>
         private void PlayParented(AudioClip clip, Transform parent)
         {
             var gameObject = new GameObject("AudioChunk " + name);
