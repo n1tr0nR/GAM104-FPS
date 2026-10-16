@@ -19,8 +19,8 @@ namespace Objects
         
         private void Awake()
         {
-            setPos = target.position;
-            setEuler = target.eulerAngles;
+            setPos = target.localPosition;
+            setEuler = target.localRotation.eulerAngles;
         }
 
         
@@ -35,16 +35,14 @@ namespace Objects
                 case true when !holder.equippedTop:
                     holder.equippedTop = true; //Set the holder to true
                     weapon.SetPowerCell(false); //Remove the power cell item from the hand
-                    target.position = setPos + new Vector3(0, 0, 0.5F); //Set the animation position
-                    target.rotation = Quaternion.Euler(setEuler + new Vector3(45, 0, 0));
+                    target.localPosition = setPos + new Vector3(0, 0.35F, 0.35F); //Set the animation position
                     insert.Play(transform.position); //Play the sound effect
                     equipped = true;
                     break;
                 case false when !holder.equippedBottom:
                     holder.equippedBottom = true; //Set the holder to true
                     weapon.SetPowerCell(false); //Remove the power cell item from the hand
-                    target.position = setPos + new Vector3(0, 0, 0.5F); //Set the animation position
-                    target.rotation = Quaternion.Euler(setEuler + new Vector3(45, 0, 0));
+                    target.localPosition = setPos + new Vector3(0, 0.35F, 0.35F); //Set the animation position
                     insert.Play(transform.position); //Play the sound effect
                     equipped = true;
                     break;
@@ -55,8 +53,7 @@ namespace Objects
         {
             // Always lerp back to the original position, so that when setting
             // the position in the "OnInteracted" method, it'll animate back to the original
-            target.position = Vector3.Lerp(target.position, setPos, 5 * Time.deltaTime);
-            target.rotation = Quaternion.Euler(Vector3.Lerp(target.eulerAngles, setEuler, 5 * Time.deltaTime));
+            target.localPosition = Vector3.Lerp(target.localPosition, setPos, 5 * Time.deltaTime);
         }
         
         /// <summary>
