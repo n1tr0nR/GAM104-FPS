@@ -1,5 +1,4 @@
-﻿using System;
-using Data;
+﻿using Data;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -8,18 +7,23 @@ using Random = UnityEngine.Random;
 
 namespace Weapon
 {
+    /// <summary>
+    /// Handling of both hands, and all Mouse/Keyboard input for the game.
+    ///
+    /// See <see cref="Weapon"/>, as most input leads there.
+    /// </summary>
     public class InputHandler : MonoBehaviour
     {
-        public RectTransform leftWeaponTransform;
-        public RectTransform rightWeaponTransform;
-        public Image rightWeaponImage;
-        public Image leftWeaponImage;
-        public Image leftVisual;
-        public Image rightVisual;
-        public AudioChunk throwSound;
+        public RectTransform leftWeaponTransform; /// Left weapon Canvas object
+        public RectTransform rightWeaponTransform; /// Right weapon Canvas object
+        public Image rightWeaponImage; /// The actual image of the right weapon
+        public Image leftWeaponImage; /// The actual image of the left weapon
+        public Image leftVisual; /// The ammo counter image of the left weapon
+        public Image rightVisual; /// The ammo counter image of the right weapon
+        public AudioChunk throwSound; /// The sound for throwing out an item (Power cell)
 
-        private bool equippedLeft = true;
-        private bool equippedRight = true;
+        private bool equippedLeft = true; /// If the left weapon is equipped
+        private bool equippedRight = true; /// If the right weapon is equipped
 
         private Weapon leftWeapon;
         private Weapon rightWeapon;
@@ -42,48 +46,46 @@ namespace Weapon
 
         public void LeftEquip(InputAction.CallbackContext ctx)
         {
-            if (ctx.performed && leftWeapon.CanPocket())
+            if (!ctx.performed || !leftWeapon.CanPocket()) return;
+            
+            if (leftWeapon.powerCell)
             {
-                if (leftWeapon.powerCell)
+                //Drop power cell when trying to swap hands.
+                var obj = Instantiate(PlayerVariables.instance.powerCellPrefab, transform.position + (PlayerVariables.instance.camCore.forward * 1) + new Vector3(0, 2, 0), Quaternion.Euler(Random.Range(0, 360), Random.Range(0, 360), Random.Range(0, 360)));
+                obj.transform.localScale = new Vector3(0.05F, 0.05F, 0.05F);
+                if (obj.TryGetComponent<Rigidbody>(out var rb))
                 {
-                    //Drop power cell when trying to swap hands.
-                    var obj = Instantiate(PlayerVariables.instance.powerCellPrefab, transform.position + (PlayerVariables.instance.camCore.forward * 1) + new Vector3(0, 2, 0), Quaternion.Euler(Random.Range(0, 360), Random.Range(0, 360), Random.Range(0, 360)));
-                    obj.transform.localScale = new Vector3(0.05F, 0.05F, 0.05F);
-                    if (obj.TryGetComponent<Rigidbody>(out var rb))
-                    {
-                        var force = PlayerVariables.instance.camCore.forward * 4;
-                        rb.AddForce(force, ForceMode.VelocityChange);
-                    }
-                    throwSound.Play(transform.position);
-                    leftWeapon.SetPowerCell(false);
-                    return;
+                    var force = PlayerVariables.instance.camCore.forward * 4;
+                    rb.AddForce(force, ForceMode.VelocityChange);
                 }
-                equippedLeft = !equippedLeft;
-                leftWeapon.Bump();
+                throwSound.Play(transform.position);
+                leftWeapon.SetPowerCell(false);
+                return;
             }
+            equippedLeft = !equippedLeft;
+            leftWeapon.Bump();
         }
         
         public void RightEquip(InputAction.CallbackContext ctx)
         {
-            if (ctx.performed && rightWeapon.CanPocket())
+            if (!ctx.performed || !rightWeapon.CanPocket()) return;
+            
+            if (rightWeapon.powerCell)
             {
-                if (rightWeapon.powerCell)
+                //Drop power cell when trying to swap hands.
+                var obj = Instantiate(PlayerVariables.instance.powerCellPrefab, transform.position + (PlayerVariables.instance.camCore.forward * 1) + new Vector3(0, 2, 0), Quaternion.Euler(Random.Range(0, 360), Random.Range(0, 360), Random.Range(0, 360)));
+                obj.transform.localScale = new Vector3(0.05F, 0.05F, 0.05F);
+                if (obj.TryGetComponent<Rigidbody>(out var rb))
                 {
-                    //Drop power cell when trying to swap hands.
-                    var obj = Instantiate(PlayerVariables.instance.powerCellPrefab, transform.position + (PlayerVariables.instance.camCore.forward * 1) + new Vector3(0, 2, 0), Quaternion.Euler(Random.Range(0, 360), Random.Range(0, 360), Random.Range(0, 360)));
-                    obj.transform.localScale = new Vector3(0.05F, 0.05F, 0.05F);
-                    if (obj.TryGetComponent<Rigidbody>(out var rb))
-                    {
-                        var force = PlayerVariables.instance.camCore.forward * 4;
-                        rb.AddForce(force, ForceMode.VelocityChange);
-                    }
-                    throwSound.Play(transform.position);
-                    rightWeapon.SetPowerCell(false);
-                    return;
+                    var force = PlayerVariables.instance.camCore.forward * 4;
+                    rb.AddForce(force, ForceMode.VelocityChange);
                 }
-                equippedRight = !equippedRight;
-                rightWeapon.Bump();
+                throwSound.Play(transform.position);
+                rightWeapon.SetPowerCell(false);
+                return;
             }
+            equippedRight = !equippedRight;
+            rightWeapon.Bump();
         }
 
         private void Update()

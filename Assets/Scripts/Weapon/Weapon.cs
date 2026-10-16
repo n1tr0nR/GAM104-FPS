@@ -123,12 +123,39 @@ namespace Weapon
             if (equipped) UpdateGun(); else UpdateHands();
             
             
+            var distanceFromCenter = Vector2.Distance(rectTransform.localPosition, new Vector2(0, 0));
+            var dist = distanceFromCenter / 200F;
+            dist -= 0.6F;
+            dist = Mathf.Clamp(dist, 0F, 1F);
+            dist = 1.0F - dist;
+            var color = Color.lightGoldenRodYellow;
+            var ammoColor = Color.paleGreen;
+            if (this.equipped && this.Using())
+            {
+                dist = 1;
+                color = Color.softYellow;
+            }
+            
+            color.r *= dist;
+            color.g *= dist;
+            color.b *= dist;
+            
+            ammoColor.r *= Mathf.Clamp01(dist * 4);
+            ammoColor.g *= Mathf.Clamp01(dist * 4);
+            ammoColor.b *= Mathf.Clamp01(dist * 4);
+            
+            image.color = color;
+            
+            var otherImg = leftHand ? PlayerVariables.instance.leftCounter : PlayerVariables.instance.rightCounter;
+            otherImg.color = ammoColor;
+            
             if (powerCell) image.sprite = PlayerVariables.instance.powerCell;
             
             if (leftHand)
             {
                 var img = PlayerVariables.instance.leftCounter;
                 img.enabled = equipped;
+                
                 if (reloading)
                 {
                     img.sprite = reload is >= 0.85F and <= 0.9F

@@ -7,6 +7,10 @@ using Weapon.Bullet;
 
 namespace Weapon
 {
+    /// <summary>
+    /// Instanced class with many public variables, references and helper methods
+    /// that can be called from any class.
+    /// </summary>
     public class PlayerVariables : MonoBehaviour
     {
         public static PlayerVariables instance;
@@ -56,6 +60,11 @@ namespace Weapon
             instance = this;
         }
 
+        /// <summary>
+        /// Instantiates a bullet visual prefab at a given start and end position
+        /// </summary>
+        /// <param name="start">The start position, typically the gun barrel</param>
+        /// <param name="end">The end position, typically what it hit</param>
         public void SpawnBullet(Vector3 start, Vector3 end)
         {
             var go = new GameObject()
@@ -76,9 +85,14 @@ namespace Weapon
             Destroy(flare, 1.0F);
         }
 
+        /// <summary>
+        /// Instantiates a particle system prefab at a point that it hits
+        /// </summary>
+        /// <param name="position"></param>
+        /// <param name="normal"></param>
         public void SpawnImpact(Vector3 position, Vector3 normal)
         {
-            var go = Instantiate(impactPrefab, position, Quaternion.Euler(normal));
+            var go = Instantiate(impactPrefab, position, Quaternion.Euler(normal)); //TODO: Redo this rotation calculation- ts is not right
             Destroy(go, 1);
         }
     }
