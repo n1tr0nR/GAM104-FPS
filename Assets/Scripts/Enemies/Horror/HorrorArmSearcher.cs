@@ -1,6 +1,8 @@
 using System;
+using Data;
 using UnityEngine;
 using Weapon;
+using Random = UnityEngine.Random;
 
 namespace Enemies.Horror
 {
@@ -24,6 +26,9 @@ namespace Enemies.Horror
         [SerializeField] private LayerMask surface;
         [SerializeField] private int count = 16;
         [SerializeField] private float angle = 70;
+        
+        [SerializeField] private AudioChunk anticipateStep;
+        [SerializeField] private AudioChunk step;
 
         private Vector3 startPos;
         private Vector3 dest;
@@ -69,7 +74,11 @@ namespace Enemies.Horror
                 
                 target.position = dest;
                 moving = false;
-                PlayerVariables.instance.screenshake.Shake(0.01F);
+                if (Random.value <= 0.2f)
+                {
+                    PlayerVariables.instance.screenshake.Shake(0.01F);
+                    step.Play(transform.position, 4);
+                }
                 return;
             }
 
@@ -126,6 +135,10 @@ namespace Enemies.Horror
                     handTransform.rotation = Quaternion.LookRotation(best.point + lookAt, best.normal);
                         
                     found = true;
+                    if (Random.value <= 0.05f)
+                    {
+                        anticipateStep.Play(transform.position);
+                    }
                 }
             }
 

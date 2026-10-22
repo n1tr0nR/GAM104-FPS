@@ -270,6 +270,8 @@ MonoBehaviour:
     m_Bits: 4294967295
   count: 16
   angle: 70
+  anticipateStep: {fileID: 11400000, guid: eb7642c11d44a3d4d87253acca465580, type: 2}
+  step: {fileID: 11400000, guid: 4d945acfce3c17648aa70c1d93f01d2e, type: 2}
 --- !u!114 &21094463
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12559,6 +12561,8 @@ MonoBehaviour:
     m_Bits: 4294967295
   count: 16
   angle: 70
+  anticipateStep: {fileID: 11400000, guid: eb7642c11d44a3d4d87253acca465580, type: 2}
+  step: {fileID: 11400000, guid: 4d945acfce3c17648aa70c1d93f01d2e, type: 2}
 --- !u!114 &281802869
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15419,6 +15423,7 @@ GameObject:
   - component: {fileID: 928522071}
   - component: {fileID: 928522073}
   - component: {fileID: 928522074}
+  - component: {fileID: 928522075}
   m_Layer: 0
   m_Name: Mass
   m_TagString: Untagged
@@ -15528,6 +15533,103 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.416368, y: 2.5892577, z: 1.732762}
   m_Center: {x: 0, y: 2.03, z: 0}
+--- !u!82 &928522075
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 928522069}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 6a21d84f2c1063e4baf9a96bafd4f31f, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 0
+  MaxDistance: 50
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &929517404
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16923,6 +17025,8 @@ MonoBehaviour:
     m_Bits: 4294967295
   count: 16
   angle: 70
+  anticipateStep: {fileID: 11400000, guid: eb7642c11d44a3d4d87253acca465580, type: 2}
+  step: {fileID: 11400000, guid: 4d945acfce3c17648aa70c1d93f01d2e, type: 2}
 --- !u!1 &1244473541
 GameObject:
   m_ObjectHideFlags: 0
@@ -22293,6 +22397,8 @@ MonoBehaviour:
     m_Bits: 4294967295
   count: 16
   angle: 70
+  anticipateStep: {fileID: 11400000, guid: eb7642c11d44a3d4d87253acca465580, type: 2}
+  step: {fileID: 11400000, guid: 4d945acfce3c17648aa70c1d93f01d2e, type: 2}
 --- !u!114 &1508490296
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22446,6 +22552,8 @@ MonoBehaviour:
     m_Bits: 4294967295
   count: 16
   angle: 70
+  anticipateStep: {fileID: 11400000, guid: eb7642c11d44a3d4d87253acca465580, type: 2}
+  step: {fileID: 11400000, guid: 4d945acfce3c17648aa70c1d93f01d2e, type: 2}
 --- !u!114 &1519938864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22852,6 +22960,8 @@ MonoBehaviour:
     m_Bits: 4294967295
   count: 16
   angle: 70
+  anticipateStep: {fileID: 11400000, guid: eb7642c11d44a3d4d87253acca465580, type: 2}
+  step: {fileID: 11400000, guid: 4d945acfce3c17648aa70c1d93f01d2e, type: 2}
 --- !u!114 &1645926421
 MonoBehaviour:
   m_ObjectHideFlags: 0

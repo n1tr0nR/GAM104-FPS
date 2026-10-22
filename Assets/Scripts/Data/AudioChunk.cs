@@ -19,6 +19,12 @@ namespace Data
             Play(clip, point);
         }
         
+        public void Play(Vector3 point, float volume)
+        {
+            var clip = clips[Random.Range(0, clips.Length - 1)];
+            Play(clip, point, volume);
+        }
+        
         public void PlayParented(Transform parent)
         {
             var clip = clips[Random.Range(0, clips.Length - 1)];
@@ -46,6 +52,31 @@ namespace Data
             audioSource.clip = clip;
             audioSource.spatialBlend = 1f;
             audioSource.volume = 1f;
+            audioSource.pitch = Random.Range(defaultPitch - pitchVariance, defaultPitch + pitchVariance);
+            audioSource.Play();
+            Destroy(gameObject, clip.length * (Time.timeScale < 0.009999999776482582 ? 0.01f : Time.timeScale));
+        }
+        
+        /// <summary>
+        /// Copied from <see cref="AudioSource.PlayClipAtPoint(AudioClip, Vector3)"/>, in order to
+        /// allow for correct clip selection and pitch modulation
+        /// </summary>
+        /// <param name="clip"></param>
+        /// <param name="position"></param>
+        private void Play(AudioClip clip, Vector3 position, float volume)
+        {
+            var gameObject = new GameObject("AudioChunk " + name)
+            {
+                transform =
+                {
+                    position = position
+                }
+            };
+            
+            var audioSource = (AudioSource) gameObject.AddComponent(typeof (AudioSource));
+            audioSource.clip = clip;
+            audioSource.spatialBlend = 1f;
+            audioSource.volume = volume;
             audioSource.pitch = Random.Range(defaultPitch - pitchVariance, defaultPitch + pitchVariance);
             audioSource.Play();
             Destroy(gameObject, clip.length * (Time.timeScale < 0.009999999776482582 ? 0.01f : Time.timeScale));
