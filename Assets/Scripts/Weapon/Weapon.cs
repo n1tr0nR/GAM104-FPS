@@ -72,6 +72,7 @@ namespace Weapon
                     PlayerVariables.instance.SpawnImpact(hit.point, hit.normal + new Vector3(-90, 0, 0));
                     if (hit.collider.TryGetComponent<Shootable>(out var comp))
                     {
+                        Debug.Log(hit.transform.name);
                         comp.OnShot(this, PlayerVariables.instance.transform);
                     }
 

@@ -1,17 +1,22 @@
-﻿using Unity.AI.Navigation;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.AI;
+using Weapon.Interaction;
+using Random = UnityEngine.Random;
 
 namespace Enemies.Horror
 {
-    public class HorrorMover : MonoBehaviour
+    public class HorrorMover : MonoBehaviour, Shootable
     {
         public Transform target;
+        public LayerMask targetMask;
         
         private Vector3 targetPosition;
         private NavMeshAgent agent;
 
         public float timeTillNextPoint;
+        public float timeTillForget;
+
+        private float speed;
 
         private void Start()
         {
@@ -20,6 +25,12 @@ namespace Enemies.Horror
 
         private void Update()
         {
+            var canSeeTarget = CanSeeTarget();
+            Debug.Log(canSeeTarget);
+
+            var targetSpeed = timeTillForget > 0 ? 10 : 3;
+            speed = Mathf.Lerp(speed, targetSpeed, Time.deltaTime * 5);
+            
             var velocity = agent.velocity;
             var rotationVelocity = new Vector3(velocity.x, 0, velocity.z);
             if (rotationVelocity.magnitude > 1.0F)
@@ -30,16 +41,47 @@ namespace Enemies.Horror
             }
             
             agent.SetDestination(targetPosition);
+            agent.speed = speed;
             
             if (timeTillNextPoint <= 0)
-            { 
-                targetPosition = GetRandomPoint(transform.position, 50f);
-                timeTillNextPoint = Random.Range(5f, 10f);
+            {
+                if (timeTillForget <= 0)
+                {
+                    targetPosition = GetRandomPoint(transform.position, 50f);
+                    timeTillNextPoint = Random.Range(5f, 10f);
+                }
             } 
             else
             {
                 timeTillNextPoint -= Time.deltaTime;
             }
+
+            if (timeTillForget > 0)
+            {
+                targetPosition = GetTargetPosition();
+            }
+            
+            if (canSeeTarget)
+            {
+                targetPosition = GetTargetPosition();
+                timeTillForget = 4;
+            }
+            else
+            {
+                timeTillForget -= Time.deltaTime;
+            }
+        }
+
+        public bool CanSeeTarget()
+        {
+            var directionToTarget = (GetTargetPosition() - GetCenterPosition()).normalized;
+            if (Physics.Raycast(GetCenterPosition(), directionToTarget, out var hit, targetMask))
+            {
+                Debug.Log("HitName " + hit.transform.name);
+                return hit.transform == target;
+            }
+
+            return false;
         }
         
         private static Vector3 GetRandomPoint(Vector3 origin, float radius)
@@ -49,6 +91,30 @@ namespace Enemies.Horror
             randomDirection.y = 0;
             
             return NavMesh.SamplePosition(randomDirection, out var hit, radius, NavMesh.AllAreas) ? hit.position : origin;
+        }
+
+        private Vector3 GetCenterPosition()
+        {
+            return transform.position + new  Vector3(0, 1f, 0);
+        }
+        private Vector3 GetTargetPosition()
+        {
+            return target.position + new  Vector3(0, 1f, 0);
+        }
+
+        private void OnDrawGizmos()
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireSphere(targetPosition, 2f);
+            
+            
+            var directionToTarget = (GetTargetPosition() - GetCenterPosition()).normalized;
+            Gizmos.DrawRay(GetCenterPosition(), directionToTarget);
+        }
+
+        public void OnShot(Weapon.Weapon weapon, Transform player)
+        {
+            speed = 0;
         }
     }
 }
