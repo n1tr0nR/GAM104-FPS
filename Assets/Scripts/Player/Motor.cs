@@ -18,11 +18,17 @@ namespace Player
         public Vector3 MovementVelocity => velocity;
         public Vector2 Input => movementInput;
 
+        private Vector3 lastStepPosition; /// Position to determine the distance when seeing if a step sound should play.
+
+        private float currentSpeed; /// The speed used in the final movement, edited by the acceleration
+         
         private void Awake()
         {
             controller = gameObject.GetComponent<CharacterController>(); 
             // Assign the controller on awake, the controller should be 
             // attached to the gameObject
+
+            lastStepPosition = transform.position;
         }
 
         public void MoveInput(InputAction.CallbackContext ctx)
@@ -40,6 +46,13 @@ namespace Player
 
         private void Update()
         {
+            var currentPosition = transform.position;
+            if (Vector3.Distance(lastStepPosition, currentPosition) >= PlayerVariables.instance.distanceBetweenSteps)
+            {
+                lastStepPosition = currentPosition;
+                PlayerVariables.instance.stepChunk.Play(transform.position);
+            }
+            
             // Movement Forward/Back and Left/Right
             var cam = PlayerVariables.instance.camCore;
             var forward = PlayerVariables.instance.oritentation.rotation * Vector3.forward; //Calculate the rotation direction from the orientation
@@ -48,7 +61,10 @@ namespace Player
             var dir = right * movementInput.x + forward * movementInput.y; //Multiply the rotation and the movement input together
             if (dir.sqrMagnitude > 1.0F) dir.Normalize(); //Normalize it, so that moving diagonally is the same speed as normal
 
-            var desired = dir * 8; //8 = Movement speed. TODO: Add this as a variable I can edit in the inspector
+            var moving = movementInput.magnitude != 0;
+            currentSpeed = Mathf.Lerp(currentSpeed, moving ? 6 : 0, moving ? 50 : 5);
+            
+            var desired = dir * currentSpeed; //5 = Movement speed. TODO: Add this as a variable I can edit in the inspector
             velocity.x = desired.x;
             velocity.z = desired.z;
             

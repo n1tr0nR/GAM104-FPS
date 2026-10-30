@@ -316,8 +316,8 @@ namespace Weapon
         
         private Vector3 GetMovementPosition(float movement, float left)
         {
-            var sin = Mathf.Sin((Time.time * 7) + (leftHand ? 1 : 512F));
-            var cos = Mathf.Cos((Time.time * 7) + (leftHand ? 1 : 512F));
+            var sin = Mathf.Sin((Time.time * 5.5F) + (leftHand ? 1 : 512F));
+            var cos = Mathf.Cos((Time.time * 5.5F) + (leftHand ? 1 : 512F));
             return new Vector3(sin * 15 + (35 * -left), cos * 30, 0) * movement;
         } 
 

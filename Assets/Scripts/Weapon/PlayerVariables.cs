@@ -48,6 +48,8 @@ namespace Weapon
         public AudioChunk reloadChunk;
         public AudioChunk swingChunk;
         public AudioChunk hitChunk;
+        public AudioChunk stepChunk;
+        public float distanceBetweenSteps = 0.25F;
 
         [Header("Gun Reload Animation Curves")]
         public AnimationCurve gunRotationOffsetZ;

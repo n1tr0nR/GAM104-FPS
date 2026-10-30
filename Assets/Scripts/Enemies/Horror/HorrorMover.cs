@@ -26,7 +26,6 @@ namespace Enemies.Horror
         private void Update()
         {
             var canSeeTarget = CanSeeTarget();
-            Debug.Log(canSeeTarget);
 
             var targetSpeed = timeTillForget > 0 ? 10 : 3;
             speed = Mathf.Lerp(speed, targetSpeed, Time.deltaTime * 5);
@@ -75,10 +74,9 @@ namespace Enemies.Horror
         public bool CanSeeTarget()
         {
             var directionToTarget = (GetTargetPosition() - GetCenterPosition()).normalized;
-            if (Physics.Raycast(GetCenterPosition(), directionToTarget, out var hit, targetMask))
-            {
-                Debug.Log("HitName " + hit.transform.name);
-                return hit.transform == target;
+            if (Physics.Raycast(GetCenterPosition(), directionToTarget, out var hit, targetMask)) // Target mask is the only thing
+            {                                                                                              // "hittable", IE. The player and the walls.
+                return hit.transform == target;                                                            // Just so the monster itself doesn't hit, itself.
             }
 
             return false;
