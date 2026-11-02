@@ -64,6 +64,9 @@ namespace Weapon
                 PlayerVariables.instance.screenshake.Shake(0.025F);
                 bullets--;
                 PlayerVariables.instance.fireChunk.PlayParented(PlayerVariables.instance.cam);
+                
+                var backward = PlayerVariables.instance.oritentation.rotation * Vector3.back; //Calculate the rotation direction from the orientation
+                PlayerVariables.instance.motor.AddImpulse(backward * 3);
             
                 var raycast = Physics.Raycast(PlayerVariables.instance.cam.transform.position, PlayerVariables.instance.cam.transform.forward, out var hit, 100);
                 if (raycast)

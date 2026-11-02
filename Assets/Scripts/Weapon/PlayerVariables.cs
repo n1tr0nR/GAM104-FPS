@@ -1,5 +1,6 @@
 ﻿using System;
 using Data;
+using Data.Messages;
 using Player;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,6 +15,8 @@ namespace Weapon
     public class PlayerVariables : MonoBehaviour
     {
         public static PlayerVariables instance;
+
+        public MessageManager messageManager;
 
         public Sprite weaponNormal;
         public Sprite weaponShoot;
@@ -60,6 +63,8 @@ namespace Weapon
         private void Awake()
         {
             instance = this;
+            
+            messageManager.SendMessage(new Message(MessageType.IMPORTANT, "[ ESCAPE ]"));
         }
 
         /// <summary>

@@ -44,6 +44,11 @@ namespace Player
             if (ctx.performed) velocity.y = 12;
         }
 
+        public void AddImpulse(Vector3 vector3)
+        {
+            velocity += vector3;
+        }
+
         private void Update()
         {
             var currentPosition = transform.position;
@@ -62,11 +67,11 @@ namespace Player
             if (dir.sqrMagnitude > 1.0F) dir.Normalize(); //Normalize it, so that moving diagonally is the same speed as normal
 
             var moving = movementInput.magnitude != 0;
-            currentSpeed = Mathf.Lerp(currentSpeed, moving ? 6 : 0, moving ? 50 : 5);
+            currentSpeed = Mathf.Lerp(currentSpeed, moving ? 1 : 0, moving ? 50 : 5);
             
             var desired = dir * currentSpeed; //5 = Movement speed. TODO: Add this as a variable I can edit in the inspector
-            velocity.x = desired.x;
-            velocity.z = desired.z;
+            velocity.x += desired.x;
+            velocity.z += desired.z;
             
             //Jumping and gravity handling
             if (controller.isGrounded)
@@ -87,6 +92,9 @@ namespace Player
             var flags = controller.Move(velocity * Time.deltaTime); //Move the CharacterController
             if ((flags & CollisionFlags.Above) != 0 && velocity.y > 0.0F) velocity.y = 0.0F; //Collision checks, to make sure the controller doesn't
             if ((flags & CollisionFlags.Below) != 0 && velocity.y < 0.0F) velocity.y = -3; //  Clip through any surface, vertical or below
+
+            velocity.x *= 0.9F;
+            velocity.z *= 0.9F;
         }
     }
 }

@@ -23,8 +23,11 @@ namespace Player
         {
             Cursor.lockState = CursorLockMode.Locked; //Keep the cursor locked to the center of the screen
             Cursor.visible = false; //Hide the cursor
+
+            var sin = Mathf.Sin(Time.time * 0.5F) * 0.5F;
+            var cos = Mathf.Cos(Time.time * 0.5F) * 0.5F;
             
-            PlayerVariables.instance.camCore.localRotation = Quaternion.Euler(pitch, yaw, 0); //Set the rotation of the camera
+            PlayerVariables.instance.camCore.localRotation = Quaternion.Euler(pitch + sin, yaw + cos, 0); //Set the rotation of the camera
             
             PlayerVariables.instance.oritentation.localRotation = Quaternion.Euler(0, yaw, 0); //Set the rotation of the orientation object
                                                                                                //attached to the player in order to allow for
