@@ -21,8 +21,12 @@ namespace Player
 
         private void Update()
         {
-            Cursor.lockState = CursorLockMode.Locked; //Keep the cursor locked to the center of the screen
-            Cursor.visible = false; //Hide the cursor
+            var dead = PlayerVariables.instance.deathScreenHandler.dead;
+            
+            Cursor.lockState = dead ? CursorLockMode.None : CursorLockMode.Locked; //Keep the cursor locked to the center of the screen
+            Cursor.visible = dead; //Hide the cursor
+
+            if (dead) return;
 
             var sin = Mathf.Sin(Time.time * 0.5F) * 0.5F;
             var cos = Mathf.Cos(Time.time * 0.5F) * 0.5F;

@@ -17,6 +17,8 @@ namespace Weapon
         public static PlayerVariables instance;
 
         public MessageManager messageManager;
+        public DeathScreenHandler deathScreenHandler;
+        public FadeHandler FadeHandler;
 
         public Sprite weaponNormal;
         public Sprite weaponShoot;
@@ -65,6 +67,12 @@ namespace Weapon
             instance = this;
             
             messageManager.SendMessage(new Message(MessageType.IMPORTANT, "[ ESCAPE ]"));
+            Invoke(nameof(FadeOut), 1);
+        }
+
+        private void FadeOut()
+        {
+            FadeHandler.type = FadeType.Out;
         }
 
         /// <summary>
