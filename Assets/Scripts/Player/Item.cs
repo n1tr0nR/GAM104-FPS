@@ -1,4 +1,5 @@
 ﻿using Data;
+using Player.ItemHandler;
 using UnityEditor;
 using UnityEngine;
 
@@ -7,7 +8,7 @@ namespace Player
     /// <summary>
     /// Item class used for objects that can be picked up and held in each of the player's hands.
     /// </summary>
-    [CreateAssetMenu(fileName = "item", menuName = "Solitude/Item", order = 0)]
+    [CreateAssetMenu(fileName = "item", menuName = "Solitude/Item/Default", order = 0)]
     public class Item : ScriptableObject
     {
         public Sprite leftHandIcon; ///The sprite the LEFT hand uses when holding
@@ -17,6 +18,9 @@ namespace Player
         public AudioChunk hitSound; /// The Sound made when the world object collides with another object
         public GameObject dropPrefab; /// The prefab for when the item is dropped
 
-        public MonoScript interactionScript; // The Interaction script used when interacting
+        public virtual InteractionResult Interact(Weapon.Weapon weapon)
+        {
+            return InteractionResult.Fail;
+        }
     }
 }

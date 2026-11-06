@@ -1,18 +1,8 @@
-﻿using UnityEngine;
-
-namespace Player.ItemHandler
+﻿namespace Player.ItemHandler
 {
-    public abstract class ItemInteraction : MonoBehaviour
-    {
-        public virtual InteractionResult Interact(Weapon.Weapon weapon)
-        {
-            return InteractionResult.Fail;
-        }
-    }
-
     public enum InteractionResult
     {
-        Success,
-        Fail
+        Success, //Make the hand bump
+        Fail //Don't make the hand bump
     }
 }

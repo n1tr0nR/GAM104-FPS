@@ -42,23 +42,10 @@ namespace Weapon
         {
             if (currentItem != null)
             {
-                if (currentItem.interactionScript != null)
-                {
-                    
-                }
+                var result = currentItem.Interact(this);
+                if (result.Equals(InteractionResult.Success)) this.Bump();
+                return; //Don't do the default attack (IE, punching with a power cell lol)
             }
-            /*if (powerCell) TODO: Fix ts (Make it so each item can have their own specific interaction handler
-            {
-                var raycast = Physics.Raycast(PlayerVariables.instance.cam.transform.position, PlayerVariables.instance.cam.transform.forward, out var hit, 3);
-                if (raycast)
-                {
-                    if (hit.collider.TryGetComponent<PowerCellSlot>(out var comp))
-                    {
-                        comp.OnInteracted(this);
-                    }
-                }
-                return;
-            }*/
             
             if (Using()) return; //Cooldown, make it so when attacking you can't spam the attack
             

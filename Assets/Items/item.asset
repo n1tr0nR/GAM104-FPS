@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 880ef30bb0214b1680285b8fbea735cf, type: 3}
+  m_Name: item
+  m_EditorClassIdentifier: Assembly-CSharp::Player.Items.PowerCellItem
+  leftHandIcon: {fileID: -2119830539, guid: 9f9def7eccbeaa141801eaf3bab89bac, type: 3}
+  rightHandIcon: {fileID: -2119830539, guid: 9f9def7eccbeaa141801eaf3bab89bac, type: 3}
+  pickupSound: {fileID: 11400000, guid: 20a5cf9d17f5b7041a952a1cde50b4d5, type: 2}
+  throwSound: {fileID: 11400000, guid: 8f2b4382ec72963488f89257934e2a58, type: 2}
+  hitSound: {fileID: 11400000, guid: 20a5cf9d17f5b7041a952a1cde50b4d5, type: 2}
+  dropPrefab: {fileID: 4263512082291317654, guid: ddcfb7f021807114797260f24fedc66f, type: 3}
