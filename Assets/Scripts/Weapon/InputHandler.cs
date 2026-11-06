@@ -54,10 +54,10 @@ namespace Weapon
             
             if (!ctx.performed || !leftWeapon.CanPocket()) return;
             
-            if (leftWeapon.powerCell)
+            if (leftWeapon.currentItem != null)
             {
                 //Drop power cell when trying to swap hands.
-                var obj = Instantiate(PlayerVariables.instance.powerCellPrefab, transform.position + (PlayerVariables.instance.camCore.forward * 1) + new Vector3(0, 2, 0), Quaternion.Euler(Random.Range(0, 360), Random.Range(0, 360), Random.Range(0, 360)));
+                var obj = Instantiate(leftWeapon.currentItem.dropPrefab, transform.position + (PlayerVariables.instance.camCore.forward * 1) + new Vector3(0, 2, 0), Quaternion.Euler(Random.Range(0, 360), Random.Range(0, 360), Random.Range(0, 360)));
                 obj.transform.localScale = new Vector3(0.05F, 0.05F, 0.05F);
                 if (obj.TryGetComponent<Rigidbody>(out var rb))
                 {
@@ -65,7 +65,7 @@ namespace Weapon
                     rb.AddForce(force, ForceMode.VelocityChange);
                 }
                 throwSound.Play(transform.position);
-                leftWeapon.SetPowerCell(false);
+                leftWeapon.EquipItem(null);
                 return;
             }
             equippedLeft = !equippedLeft;
@@ -78,10 +78,10 @@ namespace Weapon
             
             if (!ctx.performed || !rightWeapon.CanPocket()) return;
             
-            if (rightWeapon.powerCell)
+            if (rightWeapon.currentItem != null)
             {
                 //Drop power cell when trying to swap hands.
-                var obj = Instantiate(PlayerVariables.instance.powerCellPrefab, transform.position + (PlayerVariables.instance.camCore.forward * 1) + new Vector3(0, 2, 0), Quaternion.Euler(Random.Range(0, 360), Random.Range(0, 360), Random.Range(0, 360)));
+                var obj = Instantiate(rightWeapon.currentItem.dropPrefab, transform.position + (PlayerVariables.instance.camCore.forward * 1) + new Vector3(0, 2, 0), Quaternion.Euler(Random.Range(0, 360), Random.Range(0, 360), Random.Range(0, 360)));
                 obj.transform.localScale = new Vector3(0.05F, 0.05F, 0.05F);
                 if (obj.TryGetComponent<Rigidbody>(out var rb))
                 {
@@ -89,7 +89,7 @@ namespace Weapon
                     rb.AddForce(force, ForceMode.VelocityChange);
                 }
                 throwSound.Play(transform.position);
-                rightWeapon.SetPowerCell(false);
+                rightWeapon.EquipItem(null);
                 return;
             }
             equippedRight = !equippedRight;

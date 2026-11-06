@@ -1,4 +1,7 @@
 using Objects;
+using Player;
+using Player.ItemHandler;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 using Weapon.Interaction;
@@ -22,7 +25,7 @@ namespace Weapon
         private float lrLerp;
 
         private float airTime;
-        public bool powerCell;
+        public Item currentItem;
         private bool equipped;
 
         public Weapon(RectTransform rectTransform, Image image, bool leftHand)
@@ -37,7 +40,14 @@ namespace Weapon
 
         public void Attack(bool equipped)
         {
-            if (powerCell)
+            if (currentItem != null)
+            {
+                if (currentItem.interactionScript != null)
+                {
+                    
+                }
+            }
+            /*if (powerCell) TODO: Fix ts (Make it so each item can have their own specific interaction handler
             {
                 var raycast = Physics.Raycast(PlayerVariables.instance.cam.transform.position, PlayerVariables.instance.cam.transform.forward, out var hit, 3);
                 if (raycast)
@@ -48,11 +58,16 @@ namespace Weapon
                     }
                 }
                 return;
-            }
-            if (Using()) return;
+            }*/
+            
+            if (Using()) return; //Cooldown, make it so when attacking you can't spam the attack
+            
+            //Gun handling (Equipped is only true if you're holding the gun.
             if (equipped)
             {
                 if (reloading) return;
+                
+                // Don't shoot if you're out of bullets, and instead reload
                 if (bullets <= 0)
                 {
                     StartReload();
@@ -67,18 +82,27 @@ namespace Weapon
                 
                 var backward = PlayerVariables.instance.oritentation.rotation * Vector3.back; //Calculate the rotation direction from the orientation
                 PlayerVariables.instance.motor.AddImpulse(backward * 3);
-            
+                
+                //Shoot out a ray from the camera. Hitscan! This is the bullet
                 var raycast = Physics.Raycast(PlayerVariables.instance.cam.transform.position, PlayerVariables.instance.cam.transform.forward, out var hit, 100);
-                if (raycast)
+                if (raycast) //If raycast is true, then it hit something.
                 {
+                    // Helper method to spawn a bullet visual effect
                     PlayerVariables.instance.SpawnBullet(leftHand ? PlayerVariables.instance.leftHandBulletSpawn.position : PlayerVariables.instance.rightHandBulletSpawn.position, hit.point);
+                    
+                    // Helper method to spawn a bullet hit effect
                     PlayerVariables.instance.SpawnImpact(hit.point, hit.normal + new Vector3(-90, 0, 0));
+                    
+                    // If the object has the Shootable variable on it, then
+                    // give access to it and call the OnShot method.
                     if (hit.collider.TryGetComponent<Shootable>(out var comp))
                     {
-                        Debug.Log(hit.transform.name);
                         comp.OnShot(this, PlayerVariables.instance.transform);
                     }
 
+                    // If the object has a RigidBody on it, give it a small amount
+                    // of force away from the camera so that it looks like the
+                    // bullet is hitting it away.
                     if (hit.collider.TryGetComponent<Rigidbody>(out var rb))
                     {
                         var force = PlayerVariables.instance.camCore.forward * 2;
@@ -87,20 +111,34 @@ namespace Weapon
                 }
                 else
                 {
+                    // If it didn't hit anything, you still shoot a bullet!
+                    // So still spawn a visual effect but just make it so it
+                    // Shoots off into the distance instead of at a point.
+                    // Kind of a failsafe, because the whole game will be inside
+                    // anyway.
                     PlayerVariables.instance.SpawnBullet(leftHand ? PlayerVariables.instance.leftHandBulletSpawn.position : PlayerVariables.instance.rightHandBulletSpawn.position, PlayerVariables.instance.cam.transform.forward * 100);
                 }
             }
             else
             {
-                useTime = MAX_USE_TIME;
-                PlayerVariables.instance.swingChunk.PlayParented(PlayerVariables.instance.cam);
+                // Punching!
                 
+                useTime = MAX_USE_TIME;
+                PlayerVariables.instance.swingChunk.PlayParented(PlayerVariables.instance.cam); // Play the fist swing sound effect
+                
+                // Raycast again, but at a much smaller distance to see
+                // if you're actually hitting anything.
                 var raycast = Physics.Raycast(PlayerVariables.instance.cam.transform.position, PlayerVariables.instance.cam.transform.forward, out var hit, 3);
                 if (raycast)
                 {
-                    PlayerVariables.instance.hitChunk.PlayParented(PlayerVariables.instance.cam);
-                    PlayerVariables.instance.screenshake.Shake(0.05F);
-                    PlayerVariables.instance.SpawnImpact(hit.point, hit.normal + new Vector3(-90, 0, 0));
+                    PlayerVariables.instance.hitChunk.PlayParented(PlayerVariables.instance.cam); // Play the fist hit sound effect
+                    PlayerVariables.instance.screenshake.Shake(0.05F); // Shake the screen slightly
+                    PlayerVariables.instance.SpawnImpact(hit.point, hit.normal + new Vector3(-90, 0, 0)); // Spawn a hit visual effect
+                    
+                    // If the object has the Punchable variable on it, then
+                    // give access to it and call the OnPunched method.
+                    // This is mostly used by items, as most of the time the
+                    // player would be using their gun.
                     if (hit.collider.TryGetComponent<Punchable>(out var comp))
                     {
                         comp.OnPunched(this, PlayerVariables.instance.transform);
@@ -109,12 +147,16 @@ namespace Weapon
             }
         }
 
-        public void SetPowerCell(bool value)
+        /// <summary>
+        /// Equip an item in this current weapon hand
+        /// </summary>
+        /// <param name="item">The item to equip</param>
+        public void EquipItem(Item item)
         {
-            powerCell = value;
+            currentItem = item;
             Bump();
         }
-
+        
         private void StartReload()
         {
             reloading = true;
@@ -152,8 +194,11 @@ namespace Weapon
             
             var otherImg = leftHand ? PlayerVariables.instance.leftCounter : PlayerVariables.instance.rightCounter;
             otherImg.color = ammoColor;
-            
-            if (powerCell) image.sprite = PlayerVariables.instance.powerCell;
+
+            if (currentItem is not null)
+            {
+                image.sprite = leftHand ? currentItem.leftHandIcon : currentItem.rightHandIcon;
+            }
             
             if (leftHand)
             {

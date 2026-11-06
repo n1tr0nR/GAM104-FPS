@@ -34,14 +34,14 @@ namespace Objects
             {
                 case true when !holder.equippedTop:
                     holder.equippedTop = true; //Set the holder to true
-                    weapon.SetPowerCell(false); //Remove the power cell item from the hand
+                    weapon.EquipItem(null); //Remove the power cell item from the hand
                     target.localPosition = setPos + new Vector3(0, 0.35F, 0.35F); //Set the animation position
                     insert.Play(transform.position); //Play the sound effect
                     equipped = true;
                     break;
                 case false when !holder.equippedBottom:
                     holder.equippedBottom = true; //Set the holder to true
-                    weapon.SetPowerCell(false); //Remove the power cell item from the hand
+                    weapon.EquipItem(null); //Remove the power cell item from the hand
                     target.localPosition = setPos + new Vector3(0, 0.35F, 0.35F); //Set the animation position
                     insert.Play(transform.position); //Play the sound effect
                     equipped = true;
@@ -61,7 +61,7 @@ namespace Objects
         /// </summary>
         public bool ShouldRender(Weapon.Weapon weapon)
         {
-            return !equipped && weapon.powerCell;
+            return false; //TODO: Check if its a power cell item
         }
     }
 }

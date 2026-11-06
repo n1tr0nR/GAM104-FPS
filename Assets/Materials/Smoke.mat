@@ -116,8 +116,8 @@ Material:
     - _BlendOp: 0
     - _BumpScale: 1
     - _CameraFadingEnabled: 1
-    - _CameraFarFadeDistance: 25
-    - _CameraNearFadeDistance: 5
+    - _CameraFarFadeDistance: 10
+    - _CameraNearFadeDistance: 2
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _ColorMode: 3
@@ -160,10 +160,10 @@ Material:
     - _ZWrite: 0
     - cell_size: 0.01
     m_Colors:
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColor: {r: 0.7075472, g: 0.7075472, b: 0.7075472, a: 1}
     - _BaseColorAddSubDiff: {r: 1, g: 0, b: 0, a: 0}
-    - _CameraFadeParams: {r: 5, g: 0.05, b: 0, a: 0}
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _CameraFadeParams: {r: 2, g: 0.125, b: 0, a: 0}
+    - _Color: {r: 0.7075471, g: 0.7075471, b: 0.7075471, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _Emission_Color: {r: 0, g: 0, b: 0, a: 1}
     - _SoftParticleFadeParams: {r: 0, g: 0.2, b: 0, a: 0}
