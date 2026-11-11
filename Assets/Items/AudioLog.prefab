@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3832140546301909975}
   - component: {fileID: 7969407765343933636}
   - component: {fileID: 5739644872354305740}
-  - component: {fileID: 877440426801680838}
+  - component: {fileID: 2728589672945489477}
   m_Layer: 3
   m_Name: AudioLog
   m_TagString: Item
@@ -61,7 +61,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ad20901c5b328b24a99d0ea4469a1ef0, type: 2}
+  - {fileID: 2100000, guid: 6ea08729224bae049aecb4fd8a4a4d20, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -92,7 +92,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4263512082291317654}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 3921568967233161584, guid: 69e788396ce6082459dbaf6a1912c213, type: 3}
 --- !u!54 &7969407765343933636
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -132,8 +132,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce15e9c48b714cf1a549f552f6047364, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.WorldItem
-  item: {fileID: 11400000, guid: 7cff7ad407ec1dd42920c8ebf41cb1ed, type: 2}
---- !u!65 &877440426801680838
+  item: {fileID: 11400000, guid: b9e7d1a0a64205f4e9ac9aaba0780c83, type: 2}
+--- !u!65 &2728589672945489477
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -152,5 +152,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 0.99999994}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.25, y: 0.125, z: 0.375}
+  m_Center: {x: 0, y: 0.0625, z: 0}

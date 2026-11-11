@@ -1,5 +1,7 @@
-﻿using Player.ItemHandler;
+﻿using Objects;
+using Player.ItemHandler;
 using UnityEngine;
+using Weapon;
 
 namespace Player.Items
 {
@@ -8,8 +10,15 @@ namespace Player.Items
     {
         public override InteractionResult Interact(Weapon.Weapon weapon)
         {
-            weapon.Bump();
-            return base.Interact(weapon);
+            var raycast = Physics.Raycast(PlayerVariables.instance.cam.transform.position,
+                PlayerVariables.instance.cam.transform.forward, out var hit, 3);
+            
+            if (!raycast) return InteractionResult.Fail;
+            
+            if (hit.transform.TryGetComponent<PowerCellSlot>(out var slot))
+                slot.OnInteracted(weapon);
+
+            return InteractionResult.Success;
         }
     }
 }

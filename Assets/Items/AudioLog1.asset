@@ -9,12 +9,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bcebf7384eac49cd8b567c248377280b, type: 3}
-  m_Name: AudioLog
-  m_EditorClassIdentifier: Assembly-CSharp::Player.Item
-  leftHandIcon: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  rightHandIcon: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: 543d655ebad14d1684ff5888acda294f, type: 3}
+  m_Name: AudioLog1
+  m_EditorClassIdentifier: Assembly-CSharp::Player.Items.AudioLogItem
+  leftHandIcon: {fileID: 626159510, guid: 4397009439f090543b9621f281c298b3, type: 3}
+  rightHandIcon: {fileID: 626159510, guid: 4397009439f090543b9621f281c298b3, type: 3}
   pickupSound: {fileID: 11400000, guid: bd5084923c6550a488aca4e92b50fa66, type: 2}
   throwSound: {fileID: 11400000, guid: 8f2b4382ec72963488f89257934e2a58, type: 2}
   hitSound: {fileID: 11400000, guid: 20a5cf9d17f5b7041a952a1cde50b4d5, type: 2}
   dropPrefab: {fileID: 4263512082291317654, guid: a977f91aac69e994ebbb94426a984203, type: 3}
+  leftUsingSprite: {fileID: 1255746656, guid: 4397009439f090543b9621f281c298b3, type: 3}
+  rightUsingSprite: {fileID: 1255746656, guid: 4397009439f090543b9621f281c298b3, type: 3}

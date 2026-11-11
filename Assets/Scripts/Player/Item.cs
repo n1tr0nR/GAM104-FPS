@@ -22,5 +22,10 @@ namespace Player
         {
             return InteractionResult.Fail;
         }
+
+        public virtual Sprite GetSprite(Weapon.Weapon weapon, bool isBeingUsed)
+        {
+            return weapon.leftHand ? leftHandIcon : rightHandIcon;
+        }
     }
 }

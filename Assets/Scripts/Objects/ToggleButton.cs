@@ -43,7 +43,7 @@ namespace Objects
         {
             pressed.Play(transform.position);
             //Don't work unless both power cells were inserted
-            if (!holder.equippedBottom || !holder.equippedTop) return;
+            if (holder is not null && !holder.IsAllCellsIn()) return;
             on = !on;
             startOpening.Play(door.position);
             opening = false;

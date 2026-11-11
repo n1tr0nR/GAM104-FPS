@@ -1,5 +1,4 @@
-﻿using System;
-using Data;
+﻿using Data;
 using UnityEngine;
 using Weapon.Interaction;
 
@@ -7,22 +6,16 @@ namespace Objects
 {
     public class PowerCellSlot : MonoBehaviour, IHaveAHint
     {
-        public bool top; /// Whether the slot is the top slot. TODO: Maybe change this to an enum? Ie, Slot.TOP or Slot.BOTTOM
-        public PowerCellHolder holder; /// Target holder it would insert into
+        public bool isInserted; /// Whether the slot is the top slot.
         public Transform target; /// Transform target of the power cell; For visual animation when inserting 
         public AudioChunk insert; /// The Audio played when the cell is inserted
 
-        private bool equipped; /// If it was inserted
-
         private Vector3 setPos; /// Original position of the target, for the animation
-        private Vector3 setEuler; /// Original rotation of the target, for the animation
         
         private void Awake()
         {
             setPos = target.localPosition;
-            setEuler = target.localRotation.eulerAngles;
         }
-
         
         /// <summary>
         /// <see cref="Weapon"/>, Its coded specifically for the power cells
@@ -30,23 +23,10 @@ namespace Objects
         /// </summary>
         public void OnInteracted(Weapon.Weapon weapon)
         {
-            switch (top)
-            {
-                case true when !holder.equippedTop:
-                    holder.equippedTop = true; //Set the holder to true
-                    weapon.EquipItem(null); //Remove the power cell item from the hand
-                    target.localPosition = setPos + new Vector3(0, 0.35F, 0.35F); //Set the animation position
-                    insert.Play(transform.position); //Play the sound effect
-                    equipped = true;
-                    break;
-                case false when !holder.equippedBottom:
-                    holder.equippedBottom = true; //Set the holder to true
-                    weapon.EquipItem(null); //Remove the power cell item from the hand
-                    target.localPosition = setPos + new Vector3(0, 0.35F, 0.35F); //Set the animation position
-                    insert.Play(transform.position); //Play the sound effect
-                    equipped = true;
-                    break;
-            }
+            isInserted = true;
+            insert.Play(transform.position);
+            target.localPosition = target.transform.forward * 0.5F;
+            weapon.EquipItem(null);
         }
 
         private void Update()

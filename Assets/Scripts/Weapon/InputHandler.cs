@@ -37,15 +37,23 @@ namespace Weapon
         public void LMB(InputAction.CallbackContext ctx)
         {
             if (PlayerVariables.instance.deathScreenHandler.dead) return;
-            
-            if (ctx.performed) leftWeapon.Attack(equippedLeft);
+
+            if (ctx.performed)
+            {
+                leftWeapon.TryUse();
+                leftWeapon.Attack(equippedLeft);
+            } else if (ctx.canceled) leftWeapon.PostUse();
         }
         
         public void RMB(InputAction.CallbackContext ctx)
         {
             if (PlayerVariables.instance.deathScreenHandler.dead) return;
             
-            if (ctx.performed) rightWeapon.Attack(equippedRight);
+            if (ctx.performed)
+            {
+                rightWeapon.TryUse();
+                rightWeapon.Attack(equippedRight);
+            } else if (ctx.canceled) rightWeapon.PostUse();
         }
 
         public void LeftEquip(InputAction.CallbackContext ctx)

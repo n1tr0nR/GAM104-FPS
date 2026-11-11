@@ -14,7 +14,7 @@ namespace Weapon
         
         private readonly RectTransform rectTransform;
         private readonly Image image;
-        private readonly bool leftHand;
+        public readonly bool leftHand;
         private readonly Vector3 startPosition;
 
         private float movementOffset;
@@ -27,6 +27,7 @@ namespace Weapon
         private float airTime;
         public Item currentItem;
         private bool equipped;
+        private bool isUsing;
 
         public Weapon(RectTransform rectTransform, Image image, bool leftHand)
         {
@@ -37,6 +38,16 @@ namespace Weapon
         }
         
         private float useTime;
+
+        public void TryUse()
+        {
+            isUsing = true;
+        }
+
+        public void PostUse()
+        {
+            isUsing = false;
+        }
 
         public void Attack(bool equipped)
         {
@@ -184,7 +195,7 @@ namespace Weapon
 
             if (currentItem is not null)
             {
-                image.sprite = leftHand ? currentItem.leftHandIcon : currentItem.rightHandIcon;
+                image.sprite = currentItem.GetSprite(this, isUsing);
             }
             
             if (leftHand)

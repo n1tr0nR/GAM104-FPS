@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -6,11 +7,7 @@ namespace Objects
 {
     public class PowerCellHolder : MonoBehaviour
     {
-        [HideInInspector] public bool equippedTop; ///If the top power cell is inserted
-        [HideInInspector] public bool equippedBottom; ///If the bottom power cell is inserted
-
-        public GameObject top; ///Top power cell transform
-        public GameObject bottom; ///Bottom power cell transform
+        public PowerCellSlotHandler[] slots;
         
         public TextMeshPro text; ///Text on the object showing if it's powered or not
         public string noPower; ///Without power text
@@ -20,12 +17,13 @@ namespace Objects
         {
             // Only show the object if they're actually
             // equipped within the holder.
-            top.SetActive(equippedTop);
-            bottom.SetActive(equippedBottom);
-            
+            foreach (var powerCellSlotHandler in slots)
+            {
+                powerCellSlotHandler.toEnable.SetActive(powerCellSlotHandler.slot.isInserted);
+            }
             
             //Change the text and color
-            if (equippedTop && equippedBottom)
+            if (IsAllCellsIn())
             {
                 text.text = withPower;
                 text.color = Color.green;
@@ -36,5 +34,18 @@ namespace Objects
                 text.color = Color.red;
             }
         }
+
+        public bool IsAllCellsIn()
+        {
+            var count = slots.Count(powerCellSlotHandler => powerCellSlotHandler.slot.isInserted);
+            return count == slots.Length;
+        }
+    }
+
+    [Serializable]
+    public struct PowerCellSlotHandler
+    {
+        public GameObject toEnable;
+        public PowerCellSlot slot;
     }
 }
