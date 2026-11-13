@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f05b1e7a2c60464ab04cca7a1e35728b, type: 3}
+  m_Name: Log1
+  m_EditorClassIdentifier: Assembly-CSharp::Hud.SoundSubtitle
+  subtitleData:
+  - text: This is director Markus Thane,
+    waitTimeInSeconds: 1
+  - text: primary oversight for the Blacksites perpetual array.
+    waitTimeInSeconds: 3
+  - text: The engine has completed it's three millionth continuous rotation
+    waitTimeInSeconds: 4
+  - text: without any external power draw,
+    waitTimeInSeconds: 4.5
+  - text: or any drop in angular momentum.
+    waitTimeInSeconds: 2
+  - text: It remains... entirely stable.
+    waitTimeInSeconds: 4
+  - text: Dr Kane wants me to run a deeper diagnostic on it,
+    waitTimeInSeconds: 3.6
+  - text: but honestly, if it's producing infinite free energy for the grid,
+    waitTimeInSeconds: 3
+  - text: upper managment would prefer we just watch it spin.
+    waitTimeInSeconds: 4
+  clip: {fileID: 8300000, guid: a2afe7d82643f5e4ab501b6da5da8671, type: 3}

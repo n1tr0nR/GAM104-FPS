@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Collections;
 using Data;
 using Data.Messages;
+using Hud;
 using Player;
 using UnityEngine;
 using UnityEngine.UI;
@@ -35,7 +37,8 @@ namespace Weapon
         public Transform cam;
         public Transform camCore;
         public Transform oritentation;
-
+        public AudioSource logSource;
+        
         public Sprite[] ammoCounters;
         public Sprite[] flippedAmmoCounters;
         public Sprite cockedAmmo;
@@ -109,6 +112,23 @@ namespace Weapon
         {
             var go = Instantiate(impactPrefab, position, Quaternion.Euler(normal)); //TODO: Redo this rotation calculation- ts is not right
             Destroy(go, 1);
+        }
+
+        public void PlaySound(SoundSubtitle soundSubtitle)
+        {
+            logSource.Stop();
+            logSource.clip = soundSubtitle.clip;
+            logSource.Play();
+            StartCoroutine(Audio(soundSubtitle));
+        }
+        
+        private IEnumerator Audio(SoundSubtitle subtitle)
+        {
+            foreach (var soundSubtitleData in subtitle.subtitleData)
+            {
+                yield return new WaitForSeconds(soundSubtitleData.waitTimeInSeconds);
+                GlobalSubtitleHandler.Instance.AddSubtitle(soundSubtitleData.text);
+            }
         }
     }
 }

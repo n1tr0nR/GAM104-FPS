@@ -18,5 +18,6 @@ MonoBehaviour:
   throwSound: {fileID: 11400000, guid: 8f2b4382ec72963488f89257934e2a58, type: 2}
   hitSound: {fileID: 11400000, guid: 20a5cf9d17f5b7041a952a1cde50b4d5, type: 2}
   dropPrefab: {fileID: 4263512082291317654, guid: a977f91aac69e994ebbb94426a984203, type: 3}
+  use: {fileID: 11400000, guid: 87afd0e8ccf0cc743b2c90bc789cf0a0, type: 2}
   leftUsingSprite: {fileID: 1255746656, guid: 4397009439f090543b9621f281c298b3, type: 3}
   rightUsingSprite: {fileID: 1255746656, guid: 4397009439f090543b9621f281c298b3, type: 3}
