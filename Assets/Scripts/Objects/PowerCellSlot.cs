@@ -25,7 +25,7 @@ namespace Objects
         {
             isInserted = true;
             insert.Play(transform.position);
-            target.localPosition = target.transform.forward * 0.5F;
+            target.localPosition = target.transform.up * 0.5F;
             weapon.EquipItem(null);
         }
 

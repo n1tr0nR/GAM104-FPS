@@ -69,7 +69,7 @@ namespace Player
             var moving = movementInput.magnitude != 0;
             currentSpeed = Mathf.Lerp(currentSpeed, moving ? 1 : 0, moving ? 50 : 5);
             
-            var desired = dir * currentSpeed; //5 = Movement speed. TODO: Add this as a variable I can edit in the inspector
+            var desired = dir * (currentSpeed * 0.75F); //5 = Movement speed. TODO: Add this as a variable I can edit in the inspector
             velocity.x += desired.x;
             velocity.z += desired.z;
             

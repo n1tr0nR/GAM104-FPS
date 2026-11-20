@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 2322674681196675083}
   - component: {fileID: 8314524795173675129}
   - component: {fileID: 3832140546301909975}
-  - component: {fileID: 2106277004437198576}
   - component: {fileID: 7969407765343933636}
   - component: {fileID: 5739644872354305740}
+  - component: {fileID: 5805909724122041998}
   m_Layer: 3
   m_Name: PowerCell
   m_TagString: Item
@@ -61,7 +61,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 1b6435255118e474096581d4e53cf2a2, type: 2}
+  - {fileID: 2100000, guid: c85be6779a83e0b4e85430fcd2a65e38, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -92,29 +92,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4263512082291317654}
-  m_Mesh: {fileID: 4632596647708219413, guid: ef6111a1bb268ba498f2f73ee6a2bf09, type: 3}
---- !u!64 &2106277004437198576
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4263512082291317654}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4632596647708219413, guid: ef6111a1bb268ba498f2f73ee6a2bf09, type: 3}
+  m_Mesh: {fileID: 3921568967233161584, guid: ef6111a1bb268ba498f2f73ee6a2bf09, type: 3}
 --- !u!54 &7969407765343933636
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -154,4 +132,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce15e9c48b714cf1a549f552f6047364, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.WorldItem
-  item: {fileID: 11400000, guid: 60ee3c060886eb645a2fd27f7cb9ce1d, type: 2}
+  item: {fileID: 11400000, guid: 1b47c90798260604c94d627a04424b73, type: 2}
+--- !u!65 &5805909724122041998
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4263512082291317654}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5000002, y: 0.81250036, z: 0.50000006}
+  m_Center: {x: 0, y: 0, z: 0}
