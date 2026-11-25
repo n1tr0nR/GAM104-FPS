@@ -10,6 +10,7 @@ namespace Player
         private float yaw;
         private float pitch;
 
+        public GameEndTrigger gameEnd;
         public float sensitivity = 0.1F;
 
         public void MouseInput(InputAction.CallbackContext context)
@@ -21,14 +22,16 @@ namespace Player
         {
             var dead = PlayerVariables.instance.deathScreenHandler.dead;
 
-            Cursor.lockState = dead ? CursorLockMode.None : CursorLockMode.Locked;
-            Cursor.visible = dead;
-
-            if (dead)
+            if (dead || gameEnd.gameIsOver)
             {
                 mouseDelta = Vector2.zero;
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
                 return;
             }
+            
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
 
             yaw += mouseDelta.x * sensitivity;
             pitch -= mouseDelta.y * sensitivity;

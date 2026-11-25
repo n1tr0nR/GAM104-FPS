@@ -16,7 +16,7 @@ namespace Player
 
         private void Update()
         {
-            image.color = Color.Lerp(image.color, new Color(0, 0, 0, type.Equals(FadeType.In) ? 1F : 0F), 3 * Time.unscaledDeltaTime);
+            image.color = Color.Lerp(image.color, new Color(0, 0, 0, type.Equals(FadeType.In) ? 1F : 0F), 5 * Time.unscaledDeltaTime);
         }
     }
 

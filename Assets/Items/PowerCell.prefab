@@ -132,7 +132,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce15e9c48b714cf1a549f552f6047364, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.WorldItem
-  item: {fileID: 11400000, guid: 1b47c90798260604c94d627a04424b73, type: 2}
+  item: {fileID: 11400000, guid: 60ee3c060886eb645a2fd27f7cb9ce1d, type: 2}
 --- !u!65 &5805909724122041998
 BoxCollider:
   m_ObjectHideFlags: 0

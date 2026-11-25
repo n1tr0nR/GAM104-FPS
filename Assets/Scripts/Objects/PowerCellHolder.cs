@@ -2,6 +2,7 @@
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace Objects
 {
@@ -12,9 +13,16 @@ namespace Objects
         public TextMeshPro text; ///Text on the object showing if it's powered or not
         public string noPower; ///Without power text
         public string withPower; ///With power text
+                                 ///
+        public UnityEvent allCellsInserted;
+
+        private bool _prevState;
 
         private void Update()
         {
+            if (IsAllCellsIn() && !_prevState) allCellsInserted.Invoke();
+            _prevState = IsAllCellsIn();
+            
             // Only show the object if they're actually
             // equipped within the holder.
             foreach (var powerCellSlotHandler in slots)
