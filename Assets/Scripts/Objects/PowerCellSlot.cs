@@ -1,6 +1,8 @@
 ﻿using Data;
+using Player;
 using UnityEngine;
 using Weapon.Interaction;
+using PlayerVariables = Weapon.PlayerVariables;
 
 namespace Objects
 {
@@ -27,6 +29,23 @@ namespace Objects
             insert.Play(transform.position);
             target.localPosition = target.transform.up * 0.5F;
             weapon.EquipItem(null);
+
+            var taskM = PlayerVariables.instance.taskManager;
+            
+            if (taskM.currentTask == Task.PowerCells0)
+            {
+                taskM.currentTask = Task.PowerCells1;
+                return;
+            }
+            if (taskM.currentTask == Task.PowerCells1)
+            {
+                taskM.currentTask = Task.PowerCells2;
+                return;
+            }
+            if (taskM.currentTask == Task.PowerCells2)
+            {
+                taskM.currentTask = Task.PowerCells3;
+            }
         }
 
         private void Update()

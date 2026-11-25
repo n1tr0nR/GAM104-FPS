@@ -20,7 +20,6 @@ namespace Data.Messages
         private string importantMessage;
         private string locationMessage;
         private string descriptionLocationMessage;
-        private string currentTodo;
 
         private float importantTime;
         private float locationalTime;
@@ -39,9 +38,6 @@ namespace Data.Messages
                     break;
                 case MessageType.LOCATIONAL_DESCRIPTION:
                     descriptionLocationMessage = message.message;
-                    break;
-                case MessageType.TODO:
-                    currentTodo = message.message;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -76,8 +72,6 @@ namespace Data.Messages
                 locationText.alpha = Mathf.Lerp(locationText.alpha, 0, 5 * Time.deltaTime);
                 locationDescriptionText.alpha = Mathf.Lerp(locationDescriptionText.alpha, 0, 5 * Time.deltaTime);
             }
-
-            todoText.text = currentTodo;
         }
     }
 }

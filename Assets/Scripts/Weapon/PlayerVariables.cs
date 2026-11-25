@@ -21,6 +21,7 @@ namespace Weapon
         public MessageManager messageManager;
         public DeathScreenHandler deathScreenHandler;
         public FadeHandler FadeHandler;
+        public TaskManager taskManager;
 
         public Sprite weaponNormal;
         public Sprite weaponShoot;
