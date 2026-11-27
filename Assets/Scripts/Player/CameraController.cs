@@ -22,7 +22,7 @@ namespace Player
         {
             var dead = PlayerVariables.instance.deathScreenHandler.dead;
 
-            if (dead || gameEnd.gameIsOver)
+            if (dead || gameEnd.gameIsOver || PlayerVariables.instance.pause.paused)
             {
                 mouseDelta = Vector2.zero;
                 Cursor.lockState = CursorLockMode.None;

@@ -29,9 +29,16 @@ namespace Player
 
         private void Update()
         {
+            mainDeathScreen.interactable = dead;
+            mainDeathScreen.blocksRaycasts = dead;
+
+            deathPanel.interactable = dead;
+            deathPanel.blocksRaycasts = dead;
+
             if (!dead) return;
             
-            Time.timeScale = Mathf.Lerp(Time.timeScale, 0f, 50 * Time.unscaledDeltaTime);
+            
+           Time.timeScale = Mathf.Lerp(Time.timeScale, 0f, 50 * Time.unscaledDeltaTime);
             mainDeathScreen.alpha = Mathf.Lerp(mainDeathScreen.alpha, 1f, 50f * Time.unscaledDeltaTime);
             
             timeTillPanel -= Time.unscaledDeltaTime;
@@ -53,6 +60,7 @@ namespace Player
         {
             PlayerVariables.instance.FadeHandler.type = FadeType.In;
             Time.timeScale = 1f;
+            dead = false;
             Invoke(nameof(ReloadScene), 4 * Time.unscaledDeltaTime);
         }
 

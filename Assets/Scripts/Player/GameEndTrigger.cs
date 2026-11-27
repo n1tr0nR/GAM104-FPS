@@ -33,8 +33,15 @@ namespace Player
             Invoke(nameof(ReloadScene), 3f);
         }
 
+        public void LoadMainMenu()
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene("MainMenu");
+        }
+
         private void ReloadScene()
         {
+            Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }

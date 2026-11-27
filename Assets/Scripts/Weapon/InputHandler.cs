@@ -36,6 +36,7 @@ namespace Weapon
 
         public void LMB(InputAction.CallbackContext ctx)
         {
+            if (PlayerVariables.instance.pause.paused) return;
             if (PlayerVariables.instance.deathScreenHandler.dead) return;
 
             if (ctx.performed)
@@ -47,6 +48,7 @@ namespace Weapon
         
         public void RMB(InputAction.CallbackContext ctx)
         {
+            if (PlayerVariables.instance.pause.paused) return;
             if (PlayerVariables.instance.deathScreenHandler.dead) return;
             
             if (ctx.performed)
@@ -58,6 +60,7 @@ namespace Weapon
 
         public void LeftEquip(InputAction.CallbackContext ctx)
         {
+            if (PlayerVariables.instance.pause.paused) return;
             if (PlayerVariables.instance.deathScreenHandler.dead) return;
             
             if (!ctx.performed || !leftWeapon.CanPocket()) return;
@@ -82,6 +85,7 @@ namespace Weapon
         
         public void RightEquip(InputAction.CallbackContext ctx)
         {
+            if (PlayerVariables.instance.pause.paused) return;
             if (PlayerVariables.instance.deathScreenHandler.dead) return;
             
             if (!ctx.performed || !rightWeapon.CanPocket()) return;
@@ -106,6 +110,7 @@ namespace Weapon
 
         private void Update()
         {
+            if (PlayerVariables.instance.pause.paused) return;
             if (PlayerVariables.instance.deathScreenHandler.dead) return;
             
             this.leftWeapon.Update(equippedLeft);

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using Assets.Scripts.Hud;
 using Data;
 using Data.Messages;
 using Hud;
@@ -22,6 +23,7 @@ namespace Weapon
         public DeathScreenHandler deathScreenHandler;
         public FadeHandler FadeHandler;
         public TaskManager taskManager;
+        public Pause pause;
 
         public Sprite weaponNormal;
         public Sprite weaponShoot;
