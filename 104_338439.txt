@@ -1,0 +1,5 @@
+https://github.com/n1tr0nR/GAM104-FPS.git
+
+https://docs.google.com/document/d/1W44norP8QHLx3qX7J-CjlOzX2d4xnS1SVKzKXq-5NCE/edit?usp=sharing
+
+- All sound effects were sampled from Soundly's sound effect library under the free license.
