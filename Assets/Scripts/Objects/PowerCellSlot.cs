@@ -25,6 +25,7 @@ namespace Objects
         /// </summary>
         public void OnInteracted(Weapon.Weapon weapon)
         {
+            if (isInserted) return;
             isInserted = true;
             insert.Play(transform.position);
             target.localPosition = target.transform.up * 0.5F;

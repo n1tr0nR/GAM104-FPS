@@ -39,9 +39,7 @@ namespace Player
 
         public void JumpInput(InputAction.CallbackContext ctx)
         {
-            // SET the velocity to 12, the jump height. TODO: Add this as a variable I can edit in the inspector
-            // Make sure its = and not +=
-            if (ctx.performed) velocity.y = 12;
+            //if (ctx.performed) velocity.y = 12;
         }
 
         public void AddImpulse(Vector3 vector3)

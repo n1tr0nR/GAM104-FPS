@@ -27,43 +27,70 @@ namespace Enemies.Horror
         
         private float _openAmount;
 
-        private int _health = 10;
+        private int _health = 8;
         private float _hurtTime;
 
         private float _visibleTime;
+
+        private Vector3 target;
         
+        
+        private void Start()
+        {
+            target = GetRandomPoint(transform.position, 20);
+            navMeshAgent.SetDestination(target);
+        }
+
         private void Update()
         {
             var canSee = CanSeePlayer();
-            state = canSee ? SnakeState.Hunting : SnakeState.Moving;
-            
+
             _hurtTime -= Time.deltaTime;
-            navMeshAgent.speed = _hurtTime > 0 ? 0.5F : 4.5F;
-            
+            navMeshAgent.speed = _hurtTime > 0 ? 10.0F : canSee ? 6.0F : 4.5F;
+
+            if (_hurtTime > 0)
+            {
+                state = SnakeState.Fleeing;
+
+                if (navMeshAgent.remainingDistance <= navMeshAgent.stoppingDistance + 0.5F)
+                    target = GetRandomPoint(transform.position, 30);
+            }
+            else if (canSee)
+            {
+                state = SnakeState.Hunting;
+                target = player.position;
+                _visibleTime = 5;
+            }
+            else
+            {
+                state = SnakeState.Moving;
+
+                if (_visibleTime > 0)
+                    _visibleTime -= Time.deltaTime;
+
+                if (_visibleTime <= 0 && navMeshAgent.remainingDistance <= navMeshAgent.stoppingDistance + 0.5F)
+                    target = GetRandomPoint(transform.position, 20);
+            }
+
+            navMeshAgent.SetDestination(target);
+
             UpdateHeadVisuals();
-            
-            navMeshAgent.SetDestination(player.position);
-            
+
             var velocity = navMeshAgent.velocity;
             var rotationVelocity = new Vector3(velocity.x, 0, velocity.z);
-            if (!(rotationVelocity.magnitude > 1.0F)) return;
-            
-            var look = Quaternion.LookRotation(canSee ? (transform.position - player.position) : rotationVelocity, Vector3.up);
-            var euler = look.eulerAngles;
-            if (canSee) euler.y -= 180;
-            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(euler.x, euler.y - 180, 0), Time.deltaTime * 10);
 
-            if (_visibleTime <= 0 && canSee)
+            if (rotationVelocity.magnitude > 1.0F)
             {
-                _visibleTime = 5;
-                spottedChunk.Play(player.position);
-            } else if (canSee && _visibleTime > 0)
-            {
-                _visibleTime = 5;
-            } else if (!canSee && _visibleTime > 0)
-            {
-                _visibleTime -= Time.deltaTime;
+                var look = Quaternion.LookRotation(rotationVelocity, Vector3.up);
+                var euler = look.eulerAngles;
+
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(euler.x, euler.y - 180, 0), Time.deltaTime * 10);
             }
+
+            if (!(_visibleTime <= 0) || !canSee) return;
+            
+            spottedChunk.Play(player.position);
+            _visibleTime = 5;
         }
 
 
@@ -95,15 +122,24 @@ namespace Enemies.Horror
 
             return Physics.Raycast(centerPosition, playerPosition - centerPosition, out var hit, 100, searchLayer) && hit.collider.CompareTag("Player");
         }
+        
+        private static Vector3 GetRandomPoint(Vector3 origin, float radius)
+        {
+            var randomDirection = Random.insideUnitSphere * radius;
+            randomDirection += origin;
+            randomDirection.y = 0;
+            
+            return NavMesh.SamplePosition(randomDirection, out var hit, radius, NavMesh.AllAreas) ? hit.position : origin;
+        }
 
         public void OnShot(Weapon.Weapon weapon, Transform player)
         {
-            hurtChunk.Play(player.position, 2);
+            hurtChunk.Play(transform.position, 5);
             _health--;
             if (_health > 0) return;
             
-            _health = 10;
-            fleeChunk.Play(player.position, 2);
+            _health = 8;
+            fleeChunk.Play(transform.position, 5);
             _hurtTime = 5;
         }
     }
