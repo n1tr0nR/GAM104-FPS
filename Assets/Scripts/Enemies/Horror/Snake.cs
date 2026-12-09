@@ -1,4 +1,4 @@
-﻿using System;
+﻿using Data;
 using UnityEngine;
 using UnityEngine.AI;
 using Weapon;
@@ -16,16 +16,27 @@ namespace Enemies.Horror
         public Transform head;
         public Transform jaw;
         public Transform player;
+        [Tooltip("Only the player and the walls should be searchable")]
+        public LayerMask searchLayer;
         
         public NavMeshAgent navMeshAgent;
+        public AudioChunk spottedChunk;
+        public AudioChunk hurtChunk;
+        public AudioChunk spawnChunk;
+        public AudioChunk fleeChunk;
         
         private float _openAmount;
 
         private int _health = 10;
         private float _hurtTime;
+
+        private float _visibleTime;
         
         private void Update()
         {
+            var canSee = CanSeePlayer();
+            state = canSee ? SnakeState.Hunting : SnakeState.Moving;
+            
             _hurtTime -= Time.deltaTime;
             navMeshAgent.speed = _hurtTime > 0 ? 0.5F : 4.5F;
             
@@ -35,11 +46,23 @@ namespace Enemies.Horror
             
             var velocity = navMeshAgent.velocity;
             var rotationVelocity = new Vector3(velocity.x, 0, velocity.z);
-            if (rotationVelocity.magnitude > 1.0F)
+            if (!(rotationVelocity.magnitude > 1.0F)) return;
+            
+            var look = Quaternion.LookRotation(canSee ? (transform.position - player.position) : rotationVelocity, Vector3.up);
+            var euler = look.eulerAngles;
+            if (canSee) euler.y -= 180;
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(euler.x, euler.y - 180, 0), Time.deltaTime * 10);
+
+            if (_visibleTime <= 0 && canSee)
             {
-                var look = Quaternion.LookRotation(rotationVelocity, Vector3.up);
-                var euler = look.eulerAngles;
-                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(euler.x, euler.y - 180, euler.z), Time.deltaTime * 10);
+                _visibleTime = 5;
+                spottedChunk.Play(player.position);
+            } else if (canSee && _visibleTime > 0)
+            {
+                _visibleTime = 5;
+            } else if (!canSee && _visibleTime > 0)
+            {
+                _visibleTime -= Time.deltaTime;
             }
         }
 
@@ -67,18 +90,21 @@ namespace Enemies.Horror
 
         private bool CanSeePlayer()
         {
-            var centerPosition = transform.position += new Vector3(0, 1.375F, 0);
-            return false;
+            var centerPosition = transform.position + new Vector3(0, 1.375F, 0);
+            var playerPosition = player.position + new Vector3(0, 1.0F, 0);
+
+            return Physics.Raycast(centerPosition, playerPosition - centerPosition, out var hit, 100, searchLayer) && hit.collider.CompareTag("Player");
         }
 
         public void OnShot(Weapon.Weapon weapon, Transform player)
         {
+            hurtChunk.Play(player.position, 2);
             _health--;
-            if (_health <= 0)
-            {
-                _health = 10;
-                _hurtTime = 5;
-            }
+            if (_health > 0) return;
+            
+            _health = 10;
+            fleeChunk.Play(player.position, 2);
+            _hurtTime = 5;
         }
     }
 
