@@ -17,3 +17,4 @@ RIGHT MOUSE BUTTON: Shoot with your pistol, punch with your fist or use the item
 
 - All Sound Effects were pieced together by me in Audacity, using samples from Soundly's free sound effect library under its free license.
 - All other textures, scripts, models or shaders were created by me.
+- Font used: [Link](https://www.dafont.com/vcr-osd-mono.font)
